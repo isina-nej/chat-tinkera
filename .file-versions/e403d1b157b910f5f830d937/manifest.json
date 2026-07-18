@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "fileName": "ai-api-marketplace-prototype.html",
+  "entries": [
+    {
+      "id": "92f8eda7-0ba8-4a60-9e89-2396018d58f0",
+      "fileName": "ai-api-marketplace-prototype.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1784282101883,
+      "source": "manual",
+      "prompt": null,
+      "size": 20280,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-92f8eda7-0ba8-4a60-9e89-2396018d58f0.html",
+      "promptSource": "manual"
+    },
+    {
+      "id": "3f836087-3c89-4d72-b79c-5d0ae8d2e9e2",
+      "fileName": "ai-api-marketplace-prototype.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1784286886942,
+      "source": "ai",
+      "prompt": "[form answers — creative-direction]\n- کدام شخصیت بصری مبنا باشد؟: زیرساخت ابری دقیق و فشرده [value: cloud_infrastructure]\n- تراکم اطلاعات داشبورد: متعادل و خوانا [value: balanced]\n- کدام بخش باید بیشترین ارتقای بصری را بگیرد؟: لندینگ و اعتمادسازی [value: landing]\n- دامنهٔ این مرحله: بهبود هدفمند فایل فعلی [value: targeted_refinement]",
+      "size": 23798,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-3f836087-3c89-4d72-b79c-5d0ae8d2e9e2.html",
+      "promptSource": "message"
+    },
+    {
+      "id": "0aa609b8-ab39-420b-af1d-0d0403367082",
+      "fileName": "ai-api-marketplace-prototype.html",
+      "version": 3,
+      "label": "Version 3",
+      "createdAt": 1784289157987,
+      "source": "ai",
+      "prompt": "[form answers — creative-direction]\n- کدام شخصیت بصری مبنا باشد؟: زیرساخت ابری دقیق و فشرده [value: cloud_infrastructure]\n- تراکم اطلاعات داشبورد: متعادل و خوانا [value: balanced]\n- کدام بخش باید بیشترین ارتقای بصری را بگیرد؟: لندینگ و اعتمادسازی [value: landing]\n- دامنهٔ این مرحله: بهبود هدفمند فایل فعلی [value: targeted_refinement]",
+      "size": 26140,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0003-0aa609b8-ab39-420b-af1d-0d0403367082.html",
+      "promptSource": "message"
+    },
+    {
+      "id": "89a99df1-9d77-4ff7-9362-d90f587c2d3d",
+      "fileName": "ai-api-marketplace-prototype.html",
+      "version": 4,
+      "label": "Version 4",
+      "createdAt": 1784290625653,
+      "source": "ai",
+      "prompt": "[form answers — creative-direction]\n- کدام شخصیت بصری مبنا باشد؟: زیرساخت ابری دقیق و فشرده [value: cloud_infrastructure]\n- تراکم اطلاعات داشبورد: متعادل و خوانا [value: balanced]\n- کدام بخش باید بیشترین ارتقای بصری را بگیرد؟: لندینگ و اعتمادسازی [value: landing]\n- دامنهٔ این مرحله: بهبود هدفمند فایل فعلی [value: targeted_refinement]",
+      "size": 27331,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0004-89a99df1-9d77-4ff7-9362-d90f587c2d3d.html",
+      "promptSource": "message"
+    },
+    {
+      "id": "66c1f879-3de9-4315-b41a-49ce9ded61ff",
+      "fileName": "ai-api-marketplace-prototype.html",
+      "version": 5,
+      "label": "Version 5",
+      "createdAt": 1784335316184,
+      "source": "ai",
+      "prompt": "[form answers — creative-direction]\n- کدام شخصیت بصری مبنا باشد؟: زیرساخت ابری دقیق و فشرده [value: cloud_infrastructure]\n- تراکم اطلاعات داشبورد: متعادل و خوانا [value: balanced]\n- کدام بخش باید بیشترین ارتقای بصری را بگیرد؟: لندینگ و اعتمادسازی [value: landing]\n- دامنهٔ این مرحله: بهبود هدفمند فایل فعلی [value: targeted_refinement]",
+      "size": 39352,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0005-66c1f879-3de9-4315-b41a-49ce9ded61ff.html",
+      "promptSource": "message"
+    }
+  ]
+}

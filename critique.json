@@ -1,0 +1,11 @@
+{
+  "kind": "critique-panel",
+  "score": 4,
+  "axes": {
+    "clarity": { "score": 5, "notes": "Dense information is grouped into KPI, trend, geography, retention, leaderboard, and live-ops zones." },
+    "hierarchy": { "score": 4, "notes": "Primary charts and KPI ribbon lead correctly; responsive table-to-cards behavior keeps mobile readable." },
+    "typography": { "score": 5, "notes": "Vazirmatn for Persian, JetBrains Mono for tabular figures, restrained heading scale, and compact labels." },
+    "motion": { "score": 4, "notes": "Only subtle live pulse and control transitions remain; reduced-motion is respected." },
+    "brand": { "score": 5, "notes": "Dark utility posture with restrained blue accent follows the locked dashboard direction." }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "AI API Marketplace — Customer Journey",
+  "entry": "ai-api-marketplace-app.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": ["html", "pdf", "zip"]
+}

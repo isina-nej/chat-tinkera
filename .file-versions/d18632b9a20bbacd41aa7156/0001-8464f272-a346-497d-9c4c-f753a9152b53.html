@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Platform Dashboard</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      /* Palette */
+      --bg: oklch(0.145 0.008 250);          /* #0B0C0D */
+      --surface: oklch(0.18 0.014 250);      /* #111419 */
+      --surface-elevated: oklch(0.205 0.018 250); /* #151A21 */
+      --fg: oklch(0.97 0.008 250);           /* #F5F7FA */
+      --muted: oklch(0.57 0.021 250);        /* #9BA6B2 */
+      --quiet: oklch(0.46 0.018 250);        /* #687482 */
+      --border: oklch(0.25 0.018 250);       /* #252C35 */
+      
+      --accent: oklch(0.67 0.13 235);        /* #25A3E2 */
+      --accent-hover: oklch(0.72 0.13 235);  /* #42B5EF */
+      --accent-subtle: oklch(0.25 0.06 235); /* approx rgba(37, 163, 226, 0.12) */
+      
+      --success: oklch(0.74 0.13 160);       /* #2CCB8C */
+      --warning: oklch(0.8 0.14 80);         /* #F5B942 */
+      --danger: oklch(0.66 0.16 25);         /* #F06464 */
+      
+      /* Typography */
+      --font-fa: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
+      --font-en: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-full: 9999px;
+      
+      --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* CSS Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    button, input, select, textarea { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    
+    /* Utilities */
+    .ltr { direction: ltr; font-family: var(--font-en); }
+    .mono { direction: ltr; font-family: var(--font-mono); font-size: 0.9em; }
+    .text-muted { color: var(--muted); }
+    .text-quiet { color: var(--quiet); }
+    
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-4 { gap: 16px; }
+    .gap-6 { gap: 24px; }
+    .w-full { width: 100%; }
+    
+    /* Layout */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    .sidebar {
+      width: 240px;
+      background-color: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      z-index: 40;
+      transition: transform var(--transition);
+    }
+    
+    .main-content {
+      flex: 1;
+      margin-right: 240px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    
+    .header {
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background-color: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    
+    .page-content {
+      padding: 32px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    /* Components */
+    .logo-area {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .nav-list {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      transition: all var(--transition);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    
+    .nav-item:hover {
+      background-color: var(--surface-elevated);
+      color: var(--fg);
+    }
+    
+    .nav-item.active {
+      background-color: var(--accent-subtle);
+      color: var(--accent);
+    }
+    
+    .sidebar-footer {
+      padding: 16px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+    
+    .btn-secondary {
+      background-color: var(--surface-elevated);
+      border-color: var(--border);
+      color: var(--fg);
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--border);
+    }
+    
+    .btn-icon {
+      width: 40px;
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+    
+    .btn-icon:hover {
+      color: var(--fg);
+      background-color: var(--surface-elevated);
+    }
+    
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    
+    .input {
+      height: 40px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--fg);
+      padding: 0 16px;
+      width: 100%;
+      transition: border-color var(--transition);
+    }
+    
+    .input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    
+    .input-icon-left {
+      padding-right: 40px;
+    }
+    
+    .input-icon {
+      position: absolute;
+      right: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    
+    /* Cards & Badges */
+    .card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 500;
+      gap: 6px;
+    }
+    
+    .badge-success { background-color: oklch(0.74 0.13 160 / 0.15); color: var(--success); }
+    .badge-warning { background-color: oklch(0.8 0.14 80 / 0.15); color: var(--warning); }
+    .badge-danger { background-color: oklch(0.66 0.16 25 / 0.15); color: var(--danger); }
+    .badge-neutral { background-color: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+    
+    /* Grid Layouts */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+    }
+    
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    
+    .kpi-trend {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+    }
+    
+    .kpi-trend.positive { color: var(--success); }
+    .kpi-trend.negative { color: var(--danger); }
+    
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    
+    /* Tables */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+    
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    
+    .table th {
+      padding: 12px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    
+    .table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    
+    .table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    
+    /* Modals & Overlays */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    
+    .modal {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+    }
+    
+    .modal-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      background-color: var(--surface);
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+    }
+    
+    /* Mobile Navigation */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 50;
+    }
+    
+    /* Specific overrides for layout and typography */
+    h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
+    h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 16px; }
+    
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-subtle);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    /* Checkbox & Switch */
+    .checkbox-container {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+    
+    .checkbox {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--surface);
+      display: grid;
+      place-content: center;
+      margin-top: 2px;
+    }
+    
+    .checkbox::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: 120ms transform ease-in-out;
+      box-shadow: inset 1em 1em var(--accent);
+      background-color: var(--accent);
+      transform-origin: bottom left;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    
+    .checkbox:checked::before { transform: scale(1); }
+    .checkbox:checked { border-color: var(--accent); }
+    
+    /* Toggle Switch */
+    .toggle {
+      appearance: none;
+      width: 36px;
+      height: 20px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color var(--transition);
+    }
+    
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      background-color: var(--muted);
+      border-radius: 50%;
+      transition: all var(--transition);
+    }
+    
+    .toggle:checked { background-color: var(--accent); border-color: var(--accent); }
+    .toggle:checked::after { right: 18px; background-color: #fff; }
+    
+    /* Form Label */
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    
+    .tab {
+      padding: 12px 4px;
+      color: var(--muted);
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition);
+    }
+    
+    .tab:hover { color: var(--fg); }
+    
+    .tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    
+    /* Alert */
+    .alert {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    
+    .alert-warning {
+      background-color: oklch(0.8 0.14 80 / 0.1);
+      border-color: oklch(0.8 0.14 80 / 0.3);
+    }
+
+    /* Skeleton */
+    .skeleton {
+      background-color: var(--surface);
+      border-radius: var(--radius-sm);
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .5; }
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 24px;
+      text-align: center;
+      background-color: var(--surface-elevated);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar { width: 76px; }
+      .sidebar .nav-label { display: none; }
+      .logo-area span { display: none; }
+      .logo-area { justify-content: center; padding: 0; }
+      .nav-item { justify-content: center; padding: 12px; }
+      .main-content { margin-right: 76px; }
+      
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 700px) {
+      .sidebar { transform: translateX(100%); }
+      .main-content { margin-right: 0; margin-bottom: 64px; }
+      .header { padding: 0 16px; }
+      .mobile-nav { 
+        display: flex; 
+        align-items: center; 
+        justify-content: space-around;
+      }
+      .page-content { padding: 24px 16px; }
+      
+      .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 11px;
+        padding: 8px;
+        flex: 1;
+      }
+      .mobile-nav-item.active { color: var(--accent); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // --- Icons Setup ---
+    const Icon = ({ name, size = 20, className = '' }) => {
+      useEffect(() => {
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      }, [name]);
+      
+      return <i data-lucide={name} width={size} height={size} className={className}></i>;
+    };
+
+    // --- Dummy Data ---
+    const MOCK_ACTIVITY = [
+      { id: 'req_18f92a', time: '۱۰ دقیقه پیش', model: 'GPT-4o', key: 'Production Backend', inTokens: '1,240', outTokens: '450', cost: '124 تومان', latency: '850ms', status: 'success' },
+      { id: 'req_18f92b', time: '۱۵ دقیقه پیش', model: 'Claude 3.5 Sonnet', key: 'Data Processing', inTokens: '8,420', outTokens: '1,024', cost: '345 تومان', latency: '1,200ms', status: 'success' },
+      { id: 'req_18f92c', time: '۱ ساعت پیش', model: 'GPT-3.5-Turbo', key: 'Marketing App', inTokens: '420', outTokens: '85', cost: '12 تومان', latency: '420ms', status: 'success' },
+      { id: 'req_18f92d', time: '۲ ساعت پیش', model: 'Grok 1.5', key: 'Analytics', inTokens: '12,500', outTokens: '0', cost: '0 تومان', latency: '-', status: 'error' },
+      { id: 'req_18f92e', time: 'دیروز', model: 'Gemini 1.5 Pro', key: 'Production Backend', inTokens: '34,000', outTokens: '2,500', cost: '1,450 تومان', latency: '4,500ms', status: 'limited' },
+    ];
+
+    const MOCK_KEYS = [
+      { id: 'key_1', name: 'Production Backend', key: 'sk-prod-...8f92a', project: 'Main App', models: 4, spend: '145,000', limit: '500,000', lastUsed: '۱۰ دقیقه پیش', status: 'active' },
+      { id: 'key_2', name: 'Data Processing', key: 'sk-data-...3b42c', project: 'Data Pipeline', models: 1, spend: '34,500', limit: '100,000', lastUsed: '۱۵ دقیقه پیش', status: 'active' },
+      { id: 'key_3', name: 'Marketing Tool', key: 'sk-mktg-...1e54d', project: 'Marketing App', models: 2, spend: '12,000', limit: '50,000', lastUsed: '۱ روز پیش', status: 'active' },
+      { id: 'key_4', name: 'Legacy Test', key: 'sk-test-...9f01b', project: 'Default', models: 5, spend: '0', limit: '10,000', lastUsed: '۲ ماه پیش', status: 'disabled' },
+    ];
+
+    // --- Components ---
+    const Badge = ({ status, text, icon }) => {
+      const variants = {
+        success: 'badge-success',
+        warning: 'badge-warning',
+        error: 'badge-danger',
+        limited: 'badge-warning',
+        disabled: 'badge-neutral',
+        active: 'badge-success'
+      };
+      
+      const statusIcons = {
+        success: 'check-circle',
+        error: 'x-circle',
+        limited: 'alert-triangle',
+        active: 'check',
+        disabled: 'slash'
+      };
+      
+      const v = variants[status] || 'badge-neutral';
+      const i = icon || statusIcons[status];
+      
+      return (
+        <span className={`badge ${v}`}>
+          {i && <Icon name={i} size={14} />}
+          {text}
+        </span>
+      );
+    };
+
+    // --- Layout ---
+    const Sidebar = ({ activePath, onNavigate }) => {
+      const menu = [
+        { id: 'dashboard', label: 'نمای کلی', icon: 'layout-dashboard' },
+        { id: 'keys', label: 'API Key ها', icon: 'key' },
+        { id: 'models', label: 'مدل‌ها', icon: 'box' },
+        { id: 'playground', label: 'Playground', icon: 'terminal-square' },
+        { id: 'billing', label: 'مصرف و هزینه', icon: 'bar-chart-3' },
+        { id: 'wallet', label: 'کیف پول', icon: 'wallet' },
+        { id: 'projects', label: 'پروژه‌ها', icon: 'folder' },
+        { id: 'invoices', label: 'صورتحساب‌ها', icon: 'receipt' },
+        { id: 'support', label: 'تیکت‌ها', icon: 'life-buoy' },
+        { id: 'settings', label: 'تنظیمات', icon: 'settings' },
+      ];
+
+      return (
+        <aside className="sidebar">
+          <div className="logo-area">
+            <Icon name="layers" className="text-accent ml-2" />
+            <span>نکسوس پلتفرم</span>
+          </div>
+          
+          <nav className="nav-list">
+            {menu.map(item => (
+              <div 
+                key={item.id} 
+                className={`nav-item ${activePath === item.id ? 'active' : ''}`}
+                onClick={() => onNavigate(item.id)}
+              >
+                <Icon name={item.icon} size={18} />
+                <span className="nav-label">{item.label}</span>
+              </div>
+            ))}
+          </nav>
+          
+          <div className="sidebar-footer">
+            <div className="nav-item">
+              <div className="avatar ltr">M</div>
+              <span className="nav-label">پروفایل کاربری</span>
+            </div>
+            <div className="nav-item">
+              <Icon name="log-out" size={18} />
+              <span className="nav-label text-danger">خروج</span>
+            </div>
+          </div>
+        </aside>
+      );
+    };
+
+    const Header = () => (
+      <header className="header">
+        <div className="input-wrapper" style={{ width: '280px' }}>
+          <Icon name="search" className="input-icon" size={16} />
+          <input type="text" className="input input-icon-left" placeholder="جستجو..." />
+        </div>
+        
+        <div className="flex items-center gap-4">
+          <button className="btn btn-icon">
+            <Icon name="help-circle" size={18} />
+          </button>
+          <button className="btn btn-icon relative">
+            <Icon name="bell" size={18} />
+            <span style={{ position: 'absolute', top: '8px', right: '10px', width: '8px', height: '8px', backgroundColor: 'var(--danger)', borderRadius: '50%' }}></span>
+          </button>
+        </div>
+      </header>
+    );
+
+    const MobileNav = ({ activePath, onNavigate }) => {
+      const menu = [
+        { id: 'dashboard', label: 'نمای کلی', icon: 'layout-dashboard' },
+        { id: 'keys', label: 'کلیدها', icon: 'key' },
+        { id: 'models', label: 'مدل‌ها', icon: 'box' },
+        { id: 'wallet', label: 'کیف پول', icon: 'wallet' },
+        { id: 'more', label: 'بیشتر', icon: 'menu' },
+      ];
+
+      return (
+        <nav className="mobile-nav">
+          {menu.map(item => (
+            <div 
+              key={item.id} 
+              className={`mobile-nav-item ${activePath === item.id ? 'active' : ''}`}
+              onClick={() => onNavigate(item.id)}
+            >
+              <Icon name={item.icon} size={20} />
+              <span>{item.label}</span>
+            </div>
+          ))}
+        </nav>
+      );
+    };
+
+    // --- Views ---
+    const DashboardView = ({ onNavigate }) => {
+      return (
+        <div className="animate-fade-in">
+          <div className="flex justify-between items-center" style={{ marginBottom: '32px' }}>
+            <div>
+              <h1>سلام محمد، آماده ساختن چیز جدیدی؟</h1>
+              <p className="text-muted">وضعیت API، مصرف توکن و هزینه‌های خود را مدیریت کنید.</p>
+            </div>
+            <div className="flex gap-4">
+              <button className="btn btn-secondary" onClick={() => onNavigate('playground')}>
+                <Icon name="play" size={16} />
+                تست مدل
+              </button>
+              <button className="btn btn-primary" onClick={() => onNavigate('keys')}>
+                <Icon name="plus" size={16} />
+                ساخت API Key
+              </button>
+            </div>
+          </div>
+          
+          <div className="kpi-grid">
+            <div className="card kpi-card">
+              <div className="kpi-header">
+                <span>موجودی کیف پول</span>
+                <Icon name="wallet" size={16} className="text-accent" />
+              </div>
+              <div className="kpi-value ltr">125,000 <span className="text-muted" style={{ fontSize: '16px' }}>تومان</span></div>
+              <div className="kpi-trend">
+                <span className="text-quiet">قابلیت شارژ خودکار غیرفعال است</span>
+              </div>
+            </div>
+            
+            <div className="card kpi-card">
+              <div className="kpi-header">
+                <span>مصرف این ماه</span>
+                <Icon name="credit-card" size={16} className="text-muted" />
+              </div>
+              <div className="kpi-value ltr">48,500 <span className="text-muted" style={{ fontSize: '16px' }}>تومان</span></div>
+              <div className="kpi-trend positive">
+                <Icon name="trending-down" size={14} />
+                <span>۱۲٪ کمتر از ماه قبل</span>
+              </div>
+            </div>
+            
+            <div className="card kpi-card">
+              <div className="kpi-header">
+                <span>تعداد درخواست‌ها</span>
+                <Icon name="activity" size={16} className="text-muted" />
+              </div>
+              <div className="kpi-value ltr">125,430</div>
+              <div className="kpi-trend positive">
+                <Icon name="trending-up" size={14} />
+                <span>۲۴٪ رشد</span>
+              </div>
+            </div>
+            
+            <div className="card kpi-card">
+              <div className="kpi-header">
+                <span>میانگین زمان پاسخ</span>
+                <Icon name="clock" size={16} className="text-muted" />
+              </div>
+              <div className="kpi-value ltr">420<span className="text-muted" style={{ fontSize: '16px' }}>ms</span></div>
+              <div className="kpi-trend">
+                <span className="text-quiet">وضعیت پایدار شبکه</span>
+              </div>
+            </div>
+          </div>
+          
+          {/* Charts Placeholder */}
+          <div className="charts-grid">
+            <div className="card flex-col">
+              <div className="flex justify-between items-center" style={{ marginBottom: '24px' }}>
+                <h2 style={{ margin: 0 }}>مصرف API در ۳۰ روز گذشته</h2>
+                <div className="badge badge-neutral">هزینه و درخواست‌ها</div>
+              </div>
+              
+              {/* Fake Chart Area */}
+              <div style={{ height: '240px', display: 'flex', alignItems: 'flex-end', gap: '8px', padding: '0 16px', position: 'relative' }}>
+                {/* Y-axis labels */}
+                <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', fontSize: '11px', color: 'var(--muted)', paddingBottom: '24px' }}>
+                  <span>۵۰ هزار</span>
+                  <span>۲۵ هزار</span>
+                  <span>۰</span>
+                </div>
+                
+                <div style={{ flex: 1, borderBottom: '1px solid var(--border)', position: 'absolute', left: 0, right: '40px', bottom: '24px' }}></div>
+                <div style={{ flex: 1, borderBottom: '1px dashed var(--border)', position: 'absolute', left: 0, right: '40px', bottom: '50%' }}></div>
+                <div style={{ flex: 1, borderBottom: '1px dashed var(--border)', position: 'absolute', left: 0, right: '40px', top: '10%' }}></div>
+                
+                {/* Bars */}
+                <div style={{ paddingRight: '40px', display: 'flex', alignItems: 'flex-end', gap: '6px', height: '100%', width: '100%', paddingBottom: '24px', zIndex: 1 }}>
+                  {[30, 45, 25, 60, 80, 40, 55, 90, 70, 45, 65, 85, 50, 75, 40, 60, 95, 80, 55, 70, 45, 85, 60, 40, 75, 50, 90, 65, 45, 80].map((h, i) => (
+                    <div key={i} style={{ flex: 1, height: `${h}%`, backgroundColor: 'var(--accent)', opacity: h > 70 ? 1 : 0.6, borderRadius: '2px 2px 0 0', transition: 'height 0.3s' }}></div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            
+            <div className="card flex-col">
+              <h2 style={{ marginBottom: '24px' }}>مصرف بر اساس مدل</h2>
+              
+              <div className="flex-col gap-4">
+                {[
+                  { name: 'GPT-4o', percent: 65, color: '#25A3E2' },
+                  { name: 'Claude 3.5 Sonnet', percent: 20, color: '#F5B942' },
+                  { name: 'Gemini 1.5 Pro', percent: 10, color: '#2CCB8C' },
+                  { name: 'Grok 1.5', percent: 5, color: '#9BA6B2' }
+                ].map((model, i) => (
+                  <div key={i} className="flex-col gap-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="ltr font-mono text-sm">{model.name}</span>
+                      <span className="ltr text-muted text-sm">{model.percent}%</span>
+                    </div>
+                    <div style={{ width: '100%', height: '6px', backgroundColor: 'var(--surface)', borderRadius: '3px', overflow: 'hidden' }}>
+                      <div style={{ width: `${model.percent}%`, height: '100%', backgroundColor: model.color, borderRadius: '3px' }}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          
+          <div className="card flex-col">
+            <div className="flex justify-between items-center" style={{ marginBottom: '24px' }}>
+              <h2 style={{ margin: 0 }}>آخرین فعالیت‌ها</h2>
+              <button className="btn btn-secondary btn-sm" style={{ height: '32px' }} onClick={() => onNavigate('billing')}>
+                مشاهده همه
+              </button>
+            </div>
+            
+            <div className="table-container">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>زمان</th>
+                    <th>مدل</th>
+                    <th>API Key</th>
+                    <th>توکن (ورودی / خروجی)</th>
+                    <th>هزینه</th>
+                    <th>زمان پاسخ</th>
+                    <th>وضعیت</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {MOCK_ACTIVITY.map((req, i) => (
+                    <tr key={i}>
+                      <td className="text-muted" style={{ fontSize: '13px' }}>{req.time}</td>
+                      <td>
+                        <span className="badge badge-neutral ltr mono">{req.model}</span>
+                      </td>
+                      <td className="text-muted">{req.key}</td>
+                      <td className="ltr mono text-muted" style={{ fontSize: '13px' }}>
+                        {req.inTokens} <span className="text-quiet">/</span> {req.outTokens}
+                      </td>
+                      <td className="ltr">{req.cost}</td>
+                      <td className="ltr mono text-muted">{req.latency}</td>
+                      <td>
+                        <Badge 
+                          status={req.status} 
+                          text={req.status === 'success' ? 'موفق' : req.status === 'error' ? 'خطا' : 'محدود شده'} 
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // Main App Component
+    const App = () => {
+      const [activePath, setActivePath] = useState('dashboard');
+      const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+      return (
+        <div className="app-container">
+          <Sidebar activePath={activePath} onNavigate={setActivePath} />
+          
+          <main className="main-content">
+            <Header />
+            <div className="page-content">
+              {activePath === 'dashboard' && <DashboardView onNavigate={setActivePath} />}
+              {activePath !== 'dashboard' && (
+                <div className="empty-state">
+                  <Icon name="cone" size={48} className="text-muted" style={{ marginBottom: '16px' }} />
+                  <h2>در حال ساخت</h2>
+                  <p className="text-muted">این بخش در مراحل بعدی پیاده‌سازی می‌شود.</p>
+                  <button className="btn btn-primary" style={{ marginTop: '24px' }} onClick={() => setActivePath('dashboard')}>
+                    بازگشت به نمای کلی
+                  </button>
+                </div>
+              )}
+            </div>
+          </main>
+          
+          <MobileNav activePath={activePath} onNavigate={setActivePath} />
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

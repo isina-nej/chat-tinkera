@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[BRAND_NAME] — بازار API هوش مصنوعی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600&display=swap');
+:root{
+  --bg:#0B0C0D;--surface:#111419;--card:#151A21;--fg:#F5F7FA;--muted:#9BA6B2;--quiet:#687482;
+  --border:#252C35;--accent:#25A3E2;--accent-hover:#42B5EF;--accent-soft:rgba(37,163,226,.12);
+  --success:#2CCB8C;--warning:#F5B942;--danger:#F06464;--radius:12px;
+  --font:Vazirmatn,Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --motion:180ms;
+}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,white);outline-offset:2px}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--mono)}
+.view{display:none;min-height:100vh}.view.active{display:block}
+.shell{max-width:1180px;margin:0 auto;padding:0 28px}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);display:inline-block}
+.nav{display:flex;gap:8px;color:var(--muted);font-size:13px}
+.nav button,.linkish{background:none;border:0;color:inherit;padding:8px 10px;border-radius:8px}
+.nav button:hover,.linkish:hover{color:var(--fg);background:var(--surface)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--fg);font-weight:500;letter-spacing:.02em;transition:background var(--motion),border-color var(--motion),box-shadow var(--motion)}
+.btn:hover{border-color:color-mix(in srgb,var(--border) 60%,var(--muted))}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06131b;box-shadow:0 8px 22px rgba(37,163,226,.18)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 0 36px;position:relative}
+.hero:after{content:"";position:absolute;inset:10% 48% auto -6%;height:70%;background:radial-gradient(ellipse at center,rgba(37,163,226,.14),transparent 70%);pointer-events:none;z-index:0}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,3.8vw,48px);line-height:1.15;letter-spacing:-.025em;margin:12px 0 16px;max-width:16ch}
+.hero p{color:var(--muted);max-width:48ch;margin:0 0 20px;font-size:15px}
+.architecture{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 12px;margin:0 0 16px;font-size:12px;color:var(--muted)}
+.architecture b{color:var(--fg);font-weight:600}
+.architecture span{color:var(--quiet);font-family:var(--mono)}
+.trust-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.trust-chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:12px;color:var(--muted)}
+.trust-chip svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:1.7}
+.trust-chip code{font:11px/1 var(--mono);color:var(--fg)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.code-card{border:1px solid var(--border);border-radius:14px;background:linear-gradient(180deg,#12171f,var(--card));overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);background:rgba(0,0,0,.18)}
+.code-head .label{font:12px var(--mono);color:var(--muted);direction:ltr}
+.dots{display:flex;gap:6px}.dots span{width:8px;height:8px;border-radius:50%;background:var(--border)}.dots span:first-child{background:#F06464}.dots span:nth-child(2){background:#F5B942}.dots span:last-child{background:#2CCB8C}
+.code-card pre{margin:0;padding:18px 16px 12px;font:12.5px/1.65 var(--mono);color:#cbd7e5;direction:ltr;overflow:auto;white-space:pre-wrap}
+.code-card .k{color:var(--accent)}.code-card .s{color:#8fd3a8}
+.request-meta{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px;color:var(--quiet);font-size:12px}
+.request-meta b{color:var(--muted);font-weight:500}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:22px 0;margin-bottom:8px}
+.trust>div{padding:0 20px;border-left:1px solid var(--border)}.trust>div:last-child{border-left:0}
+.trust strong{display:block;font-size:15px;margin-bottom:4px;letter-spacing:-.01em}
+.trust span{color:var(--muted);font-size:13px}
+.trust-status{color:var(--success)}
+.proof-row{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;padding:40px 0 20px;align-items:start}
+.proof-copy h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin:8px 0 10px;line-height:1.3;max-width:18ch}
+.proof-copy p{color:var(--muted);margin:0;max-width:42ch;font-size:14px}
+.proof-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.proof-item,.family-card,.step-card,.compat-box,.card{border:1px solid var(--border);background:var(--card);border-radius:var(--radius)}
+.proof-item{padding:16px}.proof-item b{display:block;font-size:13px;margin-bottom:6px}.proof-item span{color:var(--muted);font-size:12px;line-height:1.55}
+.landing-section{padding:48px 0;border-top:1px solid var(--border)}
+.landing-section h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin:0 0 10px;line-height:1.3}
+.landing-section .lead{color:var(--muted);max-width:58ch;margin:0 0 24px;font-size:14px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.model-families{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.family-card{padding:16px 14px;min-height:118px;display:flex;flex-direction:column;gap:8px}
+.family-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.family-card b{font-size:14px}.family-card span{font-size:12px;color:var(--muted);line-height:1.5}
+.family-tag{font:10px/1 var(--mono);direction:ltr;color:var(--quiet);border:1px solid var(--border);border-radius:6px;padding:3px 6px;letter-spacing:.04em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:step}
+.step-card{padding:18px 16px}.step-card:before{counter-increment:step;content:counter(step,decimal-leading-zero);font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--accent);display:block;margin-bottom:12px}
+.step-card b{display:block;font-size:14px;margin-bottom:6px}.step-card span{font-size:12px;color:var(--muted);line-height:1.55}
+.compat-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.compat-box{padding:18px}.compat-box ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.compat-box li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.compat-box li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px;flex:0 0 auto;box-shadow:0 0 0 4px var(--accent-soft)}
+.endpoint-chip{display:inline-flex;align-items:center;gap:8px;font:12px var(--mono);direction:ltr;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:#cbd7e5;margin-top:4px}
+.endpoint-chip em{font-style:normal;color:var(--accent)}
+.faq-list{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.faq-item{border-top:1px solid var(--border)}.faq-item:first-child{border-top:0}
+.faq-item summary{list-style:none;cursor:pointer;padding:16px 18px;font-size:14px;font-weight:500;display:flex;justify-content:space-between;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";font:500 16px/1 var(--mono);color:var(--muted)}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{margin:0;padding:0 18px 16px;color:var(--muted);font-size:13px;max-width:72ch;line-height:1.65}
+.final-cta{margin:8px 0 40px;border:1px solid var(--border);border-radius:var(--radius);background:radial-gradient(120% 90% at 100% 0%,rgba(37,163,226,.14),transparent 55%),var(--surface);padding:32px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.final-cta h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em;margin:0 0 8px}
+.final-cta p{color:var(--muted);margin:0;max-width:48ch;font-size:14px}
+.site-footer{border-top:1px solid var(--border);padding:36px 0 48px}
+.footer-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:24px}
+.footer-grid p{color:var(--muted);font-size:13px;max-width:36ch;margin:10px 0 0}
+.footer-col b{display:block;font-size:12px;letter-spacing:.06em;color:var(--quiet);margin-bottom:12px}
+
+/* Dashboard */
+.app{display:flex;min-height:100vh}
+.sidebar{width:232px;border-left:1px solid var(--border);background:var(--surface);padding:24px 16px;flex-shrink:0}
+.app-main{flex:1;padding:28px 32px 80px}
+.app-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px;flex-wrap:wrap}
+.app-header h1{font-size:22px;margin:0 0 4px}
+.app-header p{color:var(--muted);margin:0;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.card .label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.card .value{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.card .delta{font-size:12px;color:var(--quiet);margin-top:2px}
+.dashboard-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.inline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sample-tag{font:10px/1 var(--mono);letter-spacing:.06em;color:var(--quiet);background:var(--bg);padding:2px 7px;border-radius:4px;border:1px solid var(--border)}
+.progress{display:grid;gap:6px}
+.progress-item{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--border)}
+.progress-item.done .state{color:var(--success)}
+.warning{background:#2a1f1f;border:1px solid #4a2f2f;color:#f8b4b4;padding:12px 16px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-bottom:16px}
+.wallet-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.balance-box .value{font-size:28px}
+.presets{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.preset{padding:6px 14px;border:1px solid var(--border);background:var(--bg);border-radius:999px;font-size:13px}
+.preset.active{border-color:var(--accent);color:var(--accent)}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th,.table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:right}
+.table th{color:var(--muted);font-weight:500;font-size:12px}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11px;border:1px solid var(--border);color:var(--muted)}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty h3{margin:0 0 8px;font-size:15px;color:var(--fg)}
+.onboard{display:grid;grid-template-columns:220px 1fr;gap:16px}
+.checklist button{display:block;width:100%;text-align:right;padding:10px 14px;border:0;background:transparent;color:var(--muted);font-size:13px;border-radius:8px}
+.checklist button.active{background:var(--accent-soft);color:var(--accent)}
+.checklist button.done{color:var(--success)}
+.step-content .field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--fg)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
+.field-error{color:var(--danger);font-size:12px;display:none}
+.invalid .field-error{display:block}
+.help{font-size:11px;color:var(--quiet);margin-top:4px;display:block}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.model-picks{display:grid;gap:8px}
+.pick{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.pick input{margin:0}
+.pick b{font-size:13px}
+.pick span{font-size:12px;color:var(--muted)}
+.playground{display:grid;grid-template-columns:340px 1fr;gap:16px}
+.response{min-height:220px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;font:13px/1.6 var(--mono);white-space:pre-wrap;overflow:auto}
+.response.loading{opacity:.6}
+.meta-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:12px}
+
+/* Bottom nav mobile */
+.bottom-nav{display:none}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:100}
+.modal.open{display:flex}
+.modal-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;max-width:420px;width:92%}
+.modal-card h2{margin:0 0 10px;font-size:18px}
+.secret{font:14px/1.5 var(--mono);background:var(--bg);border:1px solid var(--border);padding:14px 16px;border-radius:10px;word-break:break-all;margin:16px 0}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1f252e;color:#cbd7e5;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* Responsive */
+@media (max-width:1024px){
+  .sidebar{width:72px}
+  .sidebar .brand span,.side-nav button span{display:none}
+  .side-nav button{text-align:center;padding:0;font-size:16px}
+  .onboard,.playground,.wallet-grid,.compat-panel,.dashboard-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .nav{display:none}
+  .bottom-nav{display:flex;position:fixed;bottom:0;inset-inline:0;height:66px;background:var(--surface);border-top:1px solid var(--border);justify-content:space-around;z-index:4}
+  .bottom-nav button{border:0;background:none;color:var(--muted);font:11px var(--font);padding:8px}
+  .bottom-nav button.active{color:var(--accent)}
+  .app-main{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div class="view active" id="landing">
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand"><i></i><span>[BRAND_NAME]</span></div>
+      <nav class="nav" aria-label="ناوبری اصلی">
+        <button type="button" onclick="scrollToId('models')">مدل‌ها</button>
+        <button type="button" onclick="scrollToId('pricing')">قیمت‌گذاری</button>
+        <button type="button" onclick="scrollToId('docs')">مستندات</button>
+        <button type="button" onclick="scrollToId('status')">وضعیت</button>
+      </nav>
+      <div class="actions">
+        <button class="btn ghost" type="button" onclick="show('login')">ورود</button>
+        <button class="btn primary" type="button" onclick="show('register')">ایجاد حساب</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="eyebrow">یک API برای چندین مدل هوش مصنوعی</div>
+        <h1>به مدل‌های برتر هوش مصنوعی با یک API متصل شوید</h1>
+        <p>دسترسی یکپارچه، مصرف پیش‌پرداخت، قیمت شفاف و کلیدهای API با محدودیت دقیق برای هر پروژه.</p>
+        <div class="hero-actions">
+          <button class="btn primary" type="button" onclick="show('register')">ساخت API Key</button>
+          <button class="btn ghost" type="button" onclick="scrollToId('docs')">مشاهده مستندات</button>
+        </div>
+        <div class="architecture">
+          <b>سازگاری کامل با</b> <span>OpenAI SDK</span>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="code-head">
+          <div class="label">curl — درخواست نمونه</div>
+          <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+        <pre><code>curl https://api.[brand].com/v1/chat/completions \
+  -H "Authorization: Bearer $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-4.1-mini",
+    "messages": [{"role":"user","content":"سلام"}]
+  }'</code></pre>
+        <div class="request-meta">
+          <div><b>وضعیت:</b> <span class="trust-status">عملیاتی</span></div>
+          <div><b>تأخیر میانگین:</b> ۱۸۰ms</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div><strong>۹۹٫۹٪</strong><span>آپ‌تایم ماهانه</span></div>
+      <div><strong>۴۸</strong><span>مدل فعال</span></div>
+      <div><strong>۲۱۰ms</strong><span>میانگین پاسخ</span></div>
+    </div>
+  </div>
+
+  <div id="models" class="landing-section shell">
+    <div class="section-head">
+      <div>
+        <h2>خانواده‌های مدل پشتیبانی‌شده</h2>
+        <p class="lead">از مدل‌های زبانی، بینایی، استدلال و تعبیه‌سازی در یک کاتالوگ واحد انتخاب کنید.</p>
+      </div>
+    </div>
+    <div class="model-families">
+      <div class="family-card"><div class="family-top"><b>OpenAI</b><span class="family-tag">gpt-4.1 / o3</span></div><span>مدل‌های زبانی و استدلال با عملکرد بالا</span></div>
+      <div class="family-card"><div class="family-top"><b>Anthropic</b><span class="family-tag">claude-3.5 / opus</span></div><span>استدلال طولانی و کدنویسی ایمن</span></div>
+      <div class="family-card"><div class="family-top"><b>Google</b><span class="family-tag">gemini-2.0</span></div><span>چندوجهی و سرعت بالا</span></div>
+      <div class="family-card"><div class="family-top"><b>Embedding &amp; Vision</b><span class="family-tag">text-embedding / vision</span></div><span>جستجو، طبقه‌بندی و تحلیل تصویر</span></div>
+    </div>
+  </div>
+
+  <div id="how" class="landing-section shell">
+    <h2>چگونه کار می‌کند</h2>
+    <p class="lead">سه مرحله ساده از ثبت‌نام تا اولین درخواست موفق.</p>
+    <div class="steps">
+      <div class="step-card"><b>۱. حساب و کیف پول</b><span>ثبت‌نام کنید و اعتبار پیش‌پرداخت اضافه کنید.</span></div>
+      <div class="step-card"><b>۲. کلید محدود</b><span>نام، مدل‌ها، بودجه، RPM/TPM و تاریخ انقضا را تعریف کنید.</span></div>
+      <div class="step-card"><b>۳. Playground و مصرف</b><span>درخواست را آزمایش کنید و مصرف لحظه‌ای را ببینید.</span></div>
+    </div>
+  </div>
+
+  <div id="pricing" class="landing-section shell">
+    <div class="compat-panel">
+      <div class="compat-box">
+        <h2>API واحد و سازگار</h2>
+        <p>همهٔ مدل‌ها از طریق یک endpoint سازگار با OpenAI در دسترس هستند. SDKهای موجود بدون تغییر کار می‌کنند.</p>
+        <div class="endpoint-chip"><em>POST</em> /v1/chat/completions</div>
+      </div>
+      <div class="compat-box">
+        <h2>کنترل، نه پیچیدگی</h2>
+        <ul>
+          <li>کیف پول پیش‌پرداخت و شارژ خودکار</li>
+          <li>محدودیت بودجه، RPM و TPM روی هر کلید</li>
+          <li>تحلیل مصرف لحظه‌ای و فاکتور ماهانه</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="landing-section shell">
+    <div class="section-head">
+      <div><h2>سوالات متداول</h2></div>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item"><summary>هزینهٔ استفاده چطور محاسبه می‌شود؟</summary><p>هر درخواست بر اساس توکن ورودی و خروجی مدل انتخابی محاسبه و از موجودی کیف پول کسر می‌شود. قیمت هر مدل در صفحهٔ مدل‌ها قابل مشاهده است.</p></details>
+      <details class="faq-item"><summary>اگر بودجهٔ کلید تمام شود چه اتفاقی می‌افتد؟</summary><p>درخواست‌های آن کلید تا شارژ مجدد یا افزایش بودجه متوقف می‌شوند. می‌توانید بودجه را در هر لحظه ویرایش کنید.</p></details>
+      <details class="faq-item"><summary>آیا می‌توانم کلید را به چند پروژه وصل کنم؟</summary><p>هر کلید به یک پروژه و محیط (Production / Staging / Development) متصل می‌شود. برای پروژه‌های جدا، کلید جدا بسازید.</p></details>
+    </div>
+  </div>
+
+  <div class="shell final-cta">
+    <div>
+      <h2>آمادهٔ شروع هستید؟</h2>
+      <p>حساب بسازید، اولین کلید را در کمتر از دو دقیقه بسازید و درخواست خود را آزمایش کنید.</p>
+    </div>
+    <button class="btn primary" type="button" onclick="show('register')">ایجاد حساب رایگان</button>
+  </div>
+
+  <div class="site-footer shell">
+    <div class="footer-grid">
+      <div><div class="brand"><i></i><span>[BRAND_NAME]</span></div><p>دسترسی ساده و امن به مدل‌های برتر هوش مصنوعی با یک API واحد.</p></div>
+      <div class="footer-col"><b>محصول</b><div>مدل‌ها</div><div>قیمت‌گذاری</div><div>وضعیت سرویس</div></div>
+      <div class="footer-col"><b>توسعه‌دهندگان</b><div>مستندات API</div><div>Playground</div><div>نمونه کد</div></div>
+      <div class="footer-col"><b>شرکت</b><div>دربارهٔ ما</div><div>تماس</div><div>وبلاگ</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="view" id="login">
+  <div class="shell" style="max-width:420px;padding-top:80px">
+    <div class="brand" style="margin-bottom:28px"><i></i><span>[BRAND_NAME]</span></div>
+    <h2 style="margin:0 0 6px">ورود به حساب</h2>
+    <p style="color:var(--muted);margin-bottom:24px">ایمیل و رمز عبور خود را وارد کنید.</p>
+    <div class="field"><label for="login-email">ایمیل</label><input id="login-email" type="email" value="dev@example.com"></div>
+    <div class="field"><label for="login-pass">رمز عبور</label><input id="login-pass" type="password" value="demo1234"></div>
+    <button class="btn primary" style="width:100%;margin-top:8px" type="button" onclick="show('dashboard')">ورود</button>
+    <div style="text-align:center;margin-top:16px"><button class="linkish" type="button" onclick="show('register')">حساب ندارید؟ ثبت‌نام کنید</button></div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="view" id="register">
+  <div class="shell" style="max-width:420px;padding-top:60px">
+    <div class="brand" style="margin-bottom:28px"><i></i><span>[BRAND_NAME]</span></div>
+    <h2 style="margin:0 0 6px">ایجاد حساب</h2>
+    <p style="color:var(--muted);margin-bottom:24px">در کمتر از یک دقیقه حساب بسازید.</p>
+    <div class="field" id="email-field">
+      <label for="email">ایمیل کاری</label>
+      <input id="email" type="email" placeholder="you@company.com">
+      <span class="field-error">ایمیل معتبر وارد کنید.</span>
+    </div>
+    <div class="field" id="pass-field">
+      <label for="pass">رمز عبور (حداقل ۸ کاراکتر)</label>
+      <input id="pass" type="password" placeholder="حداقل ۸ کاراکتر">
+      <span class="field-error">رمز عبور باید حداقل ۸ کاراکتر باشد.</span>
+    </div>
+    <button class="btn primary" type="button" onclick="register()">ایجاد حساب و ادامه</button>
+    <button class="text-btn" type="button" onclick="show('landing')">بازگشت به صفحهٔ اصلی</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="view" id="dashboard" data-od-id="customer-dashboard">
+  <div class="app">
+    <aside class="sidebar" data-od-id="dashboard-sidebar">
+      <div class="brand"><i></i><span>[BRAND_NAME]</span></div>
+      <nav class="side-nav" aria-label="ناوبری داشبورد">
+        <button type="button" class="active" data-nav="overview" onclick="dashboardPage('overview',this)"><span>نمای کلی</span></button>
+        <button type="button" data-nav="wallet" onclick="dashboardPage('wallet',this)"><span>کیف پول</span></button>
+        <button type="button" data-nav="keys" onclick="dashboardPage('keys',this)"><span>API Keyها</span></button>
+        <button type="button" data-nav="playground" onclick="dashboardPage('playground',this)"><span>Playground</span></button>
+        <button type="button" data-nav="usage" onclick="dashboardPage('usage',this)"><span>مصرف و هزینه</span></button>
+        <button type="button" data-nav="invoices" onclick="dashboardPage('invoices',this)"><span>صورتحساب‌ها</span></button>
+        <button type="button" data-nav="projects" onclick="dashboardPage('projects',this)"><span>پروژه‌ها</span></button>
+        <button type="button" data-nav="tickets" onclick="dashboardPage('tickets',this)"><span>تیکت‌ها</span></button>
+        <button type="button" data-nav="settings" onclick="dashboardPage('settings',this)"><span>تنظیمات</span></button>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <!-- OVERVIEW -->
+      <div id="overview" class="panel">
+        <header class="app-header">
+          <div>
+            <h1>نمای کلی</h1>
+            <p>وضعیت حساب، onboarding و مصرف پروژه‌ها در یک نگاه.</p>
+          </div>
+          <div class="quick">
+            <button class="btn" type="button" onclick="dashboardPage('playground')">تست مدل</button>
+            <button class="btn primary" type="button" onclick="dashboardPage('keys')">ساخت API Key</button>
+          </div>
+        </header>
+
+        <div class="warning" id="low-balance-banner">
+          <span>موجودی کیف پول پایین است. برای جلوگیری از توقف سرویس، اعتبار را افزایش دهید.</span>
+          <button class="btn sm" type="button" onclick="dashboardPage('wallet')">افزایش موجودی</button>
+        </div>
+
+        <section class="card" data-od-id="onboarding-checklist" style="margin-bottom:14px">
+          <div class="inline"><strong>مسیر شروع</strong><span class="sample-tag">پیشرفت حساب</span></div>
+          <div class="progress" id="onboarding-progress">
+            <div class="progress-item" data-step="account"><span>ساخت حساب</span><span class="state">در انتظار</span></div>
+            <div class="progress-item" data-step="wallet"><span>شارژ کیف پول</span><span class="state">در انتظار</span></div>
+            <div class="progress-item" data-step="key"><span>ساخت API Key</span><span class="state">در انتظار</span></div>
+            <div class="progress-item" data-step="play"><span>اولین درخواست موفق</span><span class="state">در انتظار</span></div>
+          </div>
+        </section>
+
+        <section class="metrics">
+          <div class="card"><div class="label">موجودی کیف پول</div><div class="value" id="metric-balance">۰ تومان</div><div class="delta">قابل استفاده</div></div>
+          <div class="card"><div class="label">هزینهٔ ماه جاری</div><div class="value">۰ تومان</div><div class="delta">دادهٔ نمونه پس از مصرف</div></div>
+          <div class="card"><div class="label">درخواست موفق</div><div class="value ltr" id="metric-requests">0</div><div class="delta">پس از Playground به‌روز می‌شود</div></div>
+          <div class="card"><div class="label">کلیدهای فعال</div><div class="value ltr" id="metric-keys">0</div><div class="delta">هنوز کلیدی ساخته نشده</div></div>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="card chart" data-od-id="usage-chart">
+            <div class="inline"><strong>روند هزینه</strong><span class="label sample-tag">دادهٔ نمونه</span></div>
+            <svg viewBox="0 0 600 160" preserveAspectRatio="none" aria-label="نمودار هزینه">
+              <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#25A3E2" stop-opacity=".35"/><stop offset="100%" stop-color="#25A3E2" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,140 C60,130 90,90 150,100 S240,40 300,70 S420,20 480,50 S560,30 600,45 L600,160 L0,160 Z" fill="url(#g)"/>
+              <path d="M0,140 C60,130 90,90 150,100 S240,40 300,70 S420,20 480,50 S560,30 600,45" fill="none" stroke="#25A3E2" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="card">
+            <div class="inline"><strong>اقدام سریع</strong><span class="label">مسیر اصلی</span></div>
+            <div style="display:grid;gap:8px;margin-top:14px">
+              <button class="btn" type="button" onclick="dashboardPage('wallet')">۱. افزایش موجودی</button>
+              <button class="btn" type="button" onclick="dashboardPage('keys')">۲. ساخت API Key</button>
+              <button class="btn" type="button" onclick="dashboardPage('playground')">۳. تست مدل</button>
+              <button class="btn" type="button" onclick="dashboardPage('usage')">۴. مشاهدهٔ مصرف</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- WALLET -->
+      <div id="wallet" class="panel" hidden data-od-id="wallet-panel">
+        <header class="app-header">
+          <div><h1>کیف پول</h1><p>موجودی نقدی، اعتبار تبلیغاتی و شارژ حساب را جداگانه مدیریت کنید.</p></div>
+        </header>
+        <section class="wallet-grid">
+          <div class="card balance-box">
+            <div class="label">موجودی نقدی قابل استفاده</div>
+            <div class="value" id="wallet-balance">۰ تومان</div>
+            <div class="delta">اعتبار تبلیغاتی: ۰ تومان · رزرو شده: ۰ تومان</div>
+            <div class="field" style="margin-top:18px">
+              <label for="recharge-amount">مبلغ شارژ (تومان)</label>
+              <input id="recharge-amount" class="ltr" inputmode="numeric" value="500000">
+              <span class="help">مبالغ نمونه و قابل ویرایش هستند.</span>
+            </div>
+            <div class="presets" id="recharge-presets">
+              <button class="preset" type="button" data-amount="200000">۲۰۰٬۰۰۰</button>
+              <button class="preset active" type="button" data-amount="500000">۵۰۰٬۰۰۰</button>
+              <button class="preset" type="button" data-amount="1000000">۱٬۰۰۰٬۰۰۰</button>
+              <button class="preset" type="button" data-amount="2000000">۲٬۰۰۰٬۰۰۰</button>
+            </div>
+            <button class="btn primary" type="button" onclick="rechargeWallet()">افزایش موجودی</button>
+          </div>
+          <div class="card">
+            <div class="inline"><strong>تاریخچه تراکنش</strong><span class="sample-tag">نمونه</span></div>
+            <table class="table" style="margin-top:12px">
+              <thead><tr><th>شرح</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+              <tbody id="tx-body">
+                <tr><td colspan="3"><div class="empty" style="border:0;padding:18px"><h3>هنوز تراکنشی نیست</h3><p>پس از اولین شارژ، گردش مالی اینجا دیده می‌شود.</p></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- KEYS -->
+      <div id="keys" class="panel" hidden data-od-id="api-keys-panel">
+        <header class="app-header">
+          <div><h1>API Keyها</h1><p>دسترسی، بودجه و محدودیت نرخ را برای هر کلید تعریف کنید.</p></div>
+        </header>
+        <section class="onboard">
+          <aside class="card checklist" id="key-checklist">
+            <button type="button" class="active" data-step="1"><span class="check">1</span> نام و پروژه</button>
+            <button type="button" data-step="2"><span class="check">2</span> مدل‌های مجاز</button>
+            <button type="button" data-step="3"><span class="check">3</span> محدودیت مصرف</button>
+            <button type="button" data-step="4"><span class="check">4</span> تأیید و دریافت کلید</button>
+          </aside>
+          <section class="card step-content" data-od-id="api-key-flow">
+            <div id="key-step-1">
+              <h2>نام و پروژه</h2>
+              <p>کلید را به یک پروژه و محیط مشخص وصل کنید.</p>
+              <div class="field" id="key-name-field">
+                <label for="key-name">نام کلید</label>
+                <input id="key-name" value="production-web">
+                <span class="field-error">نام کلید الزامی است.</span>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="key-project">پروژه</label>
+                  <select id="key-project"><option>وب‌اپ اصلی</option><option>SDK موبایل</option></select>
+                </div>
+                <div class="field">
+                  <label for="key-env">محیط</label>
+                  <select id="key-env"><option>Production</option><option>Staging</option><option>Development</option></select>
+                </div>
+              </div>
+              <button class="btn primary" type="button" onclick="keyWizard(2)">ادامه</button>
+            </div>
+            <div id="key-step-2" hidden>
+              <h2>مدل‌های مجاز</h2>
+              <p>فقط مدل‌هایی که این کلید اجازه دارد به آن‌ها دسترسی داشته باشد را انتخاب کنید.</p>
+              <div class="model-picks">
+                <label class="pick"><input type="checkbox" name="models" value="gpt-4.1-mini" checked><span><b>GPT-4.1 Mini</b><span>gpt-4.1-mini</span></span></label>
+                <label class="pick"><input type="checkbox" name="models" value="claude-3.5-haiku" checked><span><b>Claude 3.5 Haiku</b><span>claude-3.5-haiku</span></span></label>
+                <label class="pick"><input type="checkbox" name="models" value="gemini-2.0-flash"><span><b>Gemini 2.0 Flash</b><span>gemini-2.0-flash</span></span></label>
+                <label class="pick"><input type="checkbox" name="models" value="text-embedding-3"><span><b>Embedding</b><span>text-embedding-3</span></span></label>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+                <button class="btn" type="button" onclick="keyWizard(1)">قبلی</button>
+                <button class="btn primary" type="button" onclick="keyWizard(3)">ادامه</button>
+              </div>
+            </div>
+            <div id="key-step-3" hidden>
+              <h2>محدودیت‌های مصرف</h2>
+              <p>این محدودیت‌ها برای هر کلید اعمال می‌شوند و از کنترل ناخواستهٔ هزینه جلوگیری می‌کنند.</p>
+              <div class="field"><label for="key-budget">حداکثر بودجهٔ ماهانه (تومان)</label><input id="key-budget" class="ltr" value="500000" inputmode="numeric"><span class="help">پس از اتمام بودجه، درخواست‌های این کلید متوقف می‌شوند.</span></div>
+              <div class="grid-2">
+                <div class="field"><label class="ltr" for="key-rpm">RPM limit</label><input id="key-rpm" class="ltr" value="60" inputmode="numeric"><span class="help">حداکثر درخواست در دقیقه</span></div>
+                <div class="field"><label class="ltr" for="key-tpm">TPM limit</label><input id="key-tpm" class="ltr" value="80000" inputmode="numeric"><span class="help">حداکثر توکن در دقیقه</span></div>
+              </div>
+              <div class="field"><label for="key-exp">تاریخ انقضا</label><input id="key-exp" type="date"><span class="help">اختیاری — خالی = بدون انقضا</span></div>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                <button class="btn" type="button" onclick="keyWizard(2)">قبلی</button>
+                <button class="btn primary" type="button" onclick="keyWizard(4)">ادامه</button>
+              </div>
+            </div>
+            <div id="key-step-4" hidden>
+              <h2>تأیید و ساخت</h2>
+              <p>پس از ساخت، کلید کامل فقط یک‌بار نمایش داده می‌شود.</p>
+              <div class="card" style="background:var(--bg);margin-bottom:14px">
+                <div class="label">خلاصه</div>
+                <div id="key-summary" style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.7"></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn" type="button" onclick="keyWizard(3)">قبلی</button>
+                <button class="btn primary" type="button" onclick="createKey()">تأیید و ساخت کلید</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="card" style="margin-top:14px" data-od-id="keys-table">
+          <div class="inline"><strong>کلیدهای موجود</strong><span class="sample-tag">ماسک‌شده</span></div>
+          <table class="table" style="margin-top:12px">
+            <thead><tr><th>نام</th><th>کلید</th><th>پروژه</th><th>بودجه</th><th>وضعیت</th></tr></thead>
+            <tbody id="keys-body">
+              <tr><td colspan="5"><div class="empty" style="border:0;padding:18px"><h3>کلیدی وجود ندارد</h3><p>اولین کلید را از ویزارد بالا بسازید.</p></div></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- PLAYGROUND -->
+      <div id="playground" class="panel" hidden data-od-id="playground-panel">
+        <header class="app-header">
+          <div><h1>Playground</h1><p>درخواست را پیش از اتصال به محصول آزمایش کنید.</p></div>
+        </header>
+        <section class="playground">
+          <aside class="card">
+            <div class="field"><label for="pg-model">مدل</label><select id="pg-model" class="ltr"><option>gpt-4.1-mini</option><option>claude-3.5-haiku</option><option>gemini-2.0-flash</option></select></div>
+            <div class="field"><label for="pg-system">System prompt</label><textarea id="pg-system" class="ltr" rows="3">You are a concise assistant.</textarea></div>
+            <div class="field"><label for="prompt">پیام شما</label><textarea id="prompt" rows="4" placeholder="مثلاً: یک پاسخ کوتاه دربارهٔ نرخ درخواست بنویسید."></textarea></div>
+            <div class="field"><label class="ltr" for="pg-temp">Temperature: <span id="temp-val">0.7</span></label><input id="pg-temp" type="range" min="0" max="1" step=".1" value=".7" oninput="document.getElementById('temp-val').textContent=this.value"></div>
+            <div class="field"><label class="ltr" for="pg-max">Max tokens</label><input id="pg-max" class="ltr" type="number" value="512" min="16" max="4096"></div>
+            <label class="pick" style="margin-bottom:12px"><input id="pg-stream" type="checkbox" checked><span><b>Streaming</b><span>stream: true</span></span></label>
+            <button class="btn primary" id="run-button" type="button" onclick="runPlayground()">ارسال درخواست</button>
+          </aside>
+          <section class="card">
+            <div class="inline">
+              <strong>پاسخ</strong>
+              <div style="display:flex;gap:8px">
+                <button class="btn sm" type="button" onclick="copyResponse()">کپی</button>
+                <span class="label ltr" id="latency">— ms</span>
+              </div>
+            </div>
+            <div class="response" id="response">یک پیام بنویسید و درخواست را ارسال کنید.</div>
+            <div class="meta-row">
+              <span id="token-count">tokens: —</span>
+              <span id="est-cost">هزینهٔ تخمینی: —</span>
+            </div>
+          </section>
+        </section>
+      </div>
+
+      <!-- USAGE -->
+      <div id="usage" class="panel" hidden data-od-id="usage-panel">
+        <header class="app-header">
+          <div><h1>مصرف و هزینه</h1><p>تحلیل درخواست‌ها و هزینهٔ مدل‌ها.</p></div>
+          <button class="btn" type="button" onclick="toast('فایل CSV برای دانلود آماده شد')">خروجی CSV</button>
+        </header>
+        <section class="metrics">
+          <div class="card"><div class="label">Input tokens</div><div class="value ltr" id="usage-in">0</div></div>
+          <div class="card"><div class="label">Output tokens</div><div class="value ltr" id="usage-out">0</div></div>
+          <div class="card"><div class="label">میانگین تأخیر</div><div class="value ltr" id="usage-lat">—</div></div>
+          <div class="card"><div class="label">نرخ خطا</div><div class="value">۰٪</div></div>
+        </section>
+        <section class="card" style="margin-top:14px">
+          <div class="inline"><strong>ریز مصرف</strong><span class="sample-tag">دادهٔ نمونهٔ قابل جایگزینی</span></div>
+          <table class="table" style="margin-top:16px">
+            <thead><tr><th>زمان</th><th>مدل</th><th>توکن</th><th>هزینه</th><th>وضعیت</th></tr></thead>
+            <tbody id="usage-body">
+              <tr><td colspan="5"><div class="empty" style="border:0;padding:18px"><h3>هنوز مصرفی ثبت نشده</h3><p>پس از اولین درخواست در Playground، ردیف‌ها اینجا ظاهر می‌شوند.</p></div></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- INVOICES -->
+      <div id="invoices" class="panel" hidden data-od-id="invoices-panel">
+        <header class="app-header">
+          <div><h1>صورتحساب‌ها</h1><p>تاریخچهٔ پرداخت و دانلود فاکتور ماهانه.</p></div>
+        </header>
+        <section class="card">
+          <table class="table">
+            <thead><tr><th>شماره</th><th>دوره</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="ltr">#INV-2406</td><td>خرداد ۱۴۰۳</td><td>۱٬۲۴۰٬۰۰۰ تومان</td><td><span class="badge">پرداخت شده</span></td><td><button class="btn sm" onclick="showInvoiceDetail()">دانلود PDF</button></td></tr>
+              <tr><td class="ltr">#INV-2405</td><td>اردیبهشت ۱۴۰۳</td><td>۸۷۰٬۰۰۰ تومان</td><td><span class="badge">پرداخت شده</span></td><td><button class="btn sm" onclick="showInvoiceDetail()">دانلود PDF</button></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- PROJECTS -->
+      <div id="projects" class="panel" hidden data-od-id="projects-panel">
+        <header class="app-header">
+          <div><h1>پروژه‌ها</h1><p>سازماندهی کلیدها و بودجه بر اساس پروژه.</p></div>
+          <button class="btn primary" onclick="createProject()">پروژه جدید</button>
+        </header>
+        <div class="dashboard-grid">
+          <div class="card"><div class="inline"><b>وب‌اپ اصلی</b><span class="badge">Production</span></div><div style="margin:12px 0 8px">۳ کلید · بودجه ماهانه ۲٬۰۰۰٬۰۰۰ تومان</div><div class="delta">مصرف فعلی: ۸۴۰٬۰۰۰ تومان</div></div>
+          <div class="card"><div class="inline"><b>SDK موبایل</b><span class="badge">Staging</span></div><div style="margin:12px 0 8px">۱ کلید · بودجه ماهانه ۵۰۰٬۰۰۰ تومان</div><div class="delta">مصرف فعلی: ۱۲۰٬۰۰۰ تومان</div></div>
+        </div>
+      </div>
+
+      <!-- TICKETS -->
+      <div id="tickets" class="panel" hidden data-od-id="tickets-panel">
+        <header class="app-header">
+          <div><h1>تیکت‌های پشتیبانی</h1><p>درخواست‌های باز و پاسخ‌های تیم فنی.</p></div>
+          <button class="btn primary" onclick="createTicket()">تیکت جدید</button>
+        </header>
+        <section class="card">
+          <table class="table">
+            <thead><tr><th>موضوع</th><th>اولویت</th><th>وضعیت</th><th>آخرین پاسخ</th></tr></thead>
+            <tbody>
+              <tr><td>خطای ۵۰۰ در endpoint /embeddings</td><td><span class="badge">بالا</span></td><td><span class="badge">در حال بررسی</span></td><td>امروز</td></tr>
+              <tr><td>درخواست افزایش حد TPM</td><td><span class="badge">متوسط</span></td><td><span class="badge">پاسخ داده شد</span></td><td>دیروز</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="settings" class="panel" hidden data-od-id="settings-panel">
+        <header class="app-header">
+          <div><h1>تنظیمات</h1><p>پروفایل، امنیت و ترجیحات اعلان.</p></div>
+        </header>
+        <div class="card" style="max-width:520px">
+          <div class="field"><label>نام کامل</label><input value="سینا نجفی"></div>
+          <div class="field"><label>ایمیل</label><input value="dev@example.com" disabled></div>
+          <div class="field"><label>تأیید دو مرحله‌ای</label><button class="btn">فعال‌سازی</button></div>
+          <div class="field"><label>جلسات فعال</label><div style="color:var(--muted);font-size:13px">۲ جلسه — تهران، ۱۴۰۳/۰۴/۱۲</div></div>
+          <button class="btn" style="margin-top:12px" onclick="toast('تنظیمات ذخیره شد')">ذخیره تغییرات</button>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ناوبری موبایل">
+      <button type="button" class="active" onclick="dashboardPage('overview',this)">نمای کلی</button>
+      <button type="button" onclick="dashboardPage('wallet',this)">کیف پول</button>
+      <button type="button" onclick="dashboardPage('keys',this)">کلیدها</button>
+      <button type="button" onclick="dashboardPage('playground',this)">تست</button>
+      <button type="button" onclick="dashboardPage('usage',this)">مصرف</button>
+      <button type="button" onclick="dashboardPage('invoices',this)">فاکتور</button>
+      <button type="button" onclick="dashboardPage('projects',this)">پروژه</button>
+      <button type="button" onclick="dashboardPage('tickets',this)">تیکت</button>
+      <button type="button" onclick="dashboardPage('settings',this)">تنظیم</button>
+    </nav>
+  </div>
+</div>
+
+<!-- KEY MODAL -->
+<div id="key-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="key-modal-title" data-od-id="api-key-success-dialog">
+  <section class="modal-card">
+    <h2 id="key-modal-title">کلید API ساخته شد</h2>
+    <p>این کلید فقط یک‌بار نمایش داده می‌شود. آن را در محل امن ذخیره کنید.</p>
+    <div class="secret ltr" id="secret-key"></div>
+    <div class="modal-actions">
+      <button class="btn primary" type="button" id="copy-key-btn" onclick="copyKey()">کپی کلید</button>
+      <button class="btn" type="button" onclick="closeKeyModal(true)">ادامه به Playground</button>
+      <button class="btn ghost" type="button" onclick="closeKeyModal(false)">بستن</button>
+    </div>
+  </section>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{ motionMs: 180, brand: "[BRAND_NAME]" }/*EDITMODE-END*/;
+const state = {
+  view: "landing",
+  panel: "overview",
+  balance: 0,
+  keys: [],
+  usage: [],
+  onboarding: { account: false, wallet: false, key: false, play: false },
+  keyStep: 1,
+  lastFocus: null
+};
+
+function faNum(n){
+  return new Intl.NumberFormat("fa-IR").format(n);
+}
+function money(n){
+  return faNum(n) + " تومان";
+}
+function toast(message){
+  const t = document.getElementById("toast");
+  t.textContent = message;
+  t.classList.add("show");
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(() => t.classList.remove("show"), 2400);
+}
+function show(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
+  state.view = id;
+  localStorage.setItem("brand-app-view", id);
+  if (id === "dashboard") refreshDashboard();
+}
+function scrollToId(id){
+  show("landing");
+  requestAnimationFrame(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+function dashboardPage(id, el){
+  document.querySelectorAll(".panel").forEach(p => { p.hidden = p.id !== id; });
+  document.querySelectorAll(".side-nav button[data-nav], .bottom-nav button").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll('.side-nav button[data-nav="'+id+'"]').forEach(b => b.classList.add("active"));
+  if (el) el.classList.add("active");
+  const map = { overview:0, wallet:1, keys:2, playground:3, usage:4, invoices:5, projects:6, tickets:7, settings:8 };
+  const buttons = document.querySelectorAll(".bottom-nav button");
+  if (map[id] != null && buttons[map[id]]) buttons[map[id]].classList.add("active");
+  state.panel = id;
+  localStorage.setItem("brand-app-panel", id);
+  if (id === "keys" && state.keyStep === 4) renderKeySummary();
+  refreshDashboard();
+}
+function register(){
+  const email = document.getElementById("email");
+  const pass = document.getElementById("pass");
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+  const validPass = pass.value.length >= 8;
+  document.getElementById("email-field").classList.toggle("invalid", !validEmail);
+  document.getElementById("pass-field").classList.toggle("invalid", !validPass);
+  if (!validEmail || !validPass) return;
+  state.onboarding.account = true;
+  persist();
+  show("dashboard");
+  dashboardPage("overview");
+  toast("حساب ساخته شد. مسیر شروع را ادامه دهید.");
+}
+function persist(){
+  localStorage.setItem("brand-app-state", JSON.stringify({
+    balance: state.balance,
+    keys: state.keys.map(k => ({ ...k, secret: undefined })),
+    usage: state.usage,
+    onboarding: state.onboarding
+  }));
+}
+function refreshDashboard(){
+  document.getElementById("metric-balance").textContent = money(state.balance);
+  document.getElementById("wallet-balance").textContent = money(state.balance);
+  document.getElementById("metric-keys").textContent = String(state.keys.length);
+  document.getElementById("metric-requests").textContent = String(state.usage.length);
+  document.getElementById("low-balance-banner").style.display = state.balance > 0 && state.balance < 200000 ? "flex" : (state.balance === 0 ? "flex" : "none");
+  if (state.balance === 0) {
+    document.querySelector("#low-balance-banner span").textContent = "موجودی کیف پول صفر است. برای ارسال درخواست، ابتدا اعتبار اضافه کنید.";
+  } else if (state.balance < 200000) {
+    document.querySelector("#low-balance-banner span").textContent = "موجودی کیف پول پایین است. برای جلوگیری از توقف سرویس، اعتبار را افزایش دهید.";
+  }
+  document.querySelectorAll("#onboarding-progress .progress-item").forEach(item => {
+    const step = item.getAttribute("data-step");
+    const done = !!state.onboarding[step];
+    item.classList.toggle("done", done);
+    item.querySelector(".state").textContent = done ? "انجام شد" : "در انتظار";
+  });
+  const tin = state.usage.reduce((a,u)=>a+u.inTok,0);
+  const tout = state.usage.reduce((a,u)=>a+u.outTok,0);
+  const lat = state.usage.length ? Math.round(state.usage.reduce((a,u)=>a+u.lat,0)/state.usage.length) : null;
+  document.getElementById("usage-in").textContent = tin ? tin.toLocaleString("en-US") : "0";
+  document.getElementById("usage-out").textContent = tout ? tout.toLocaleString("en-US") : "0";
+  document.getElementById("usage-lat").textContent = lat == null ? "—" : (lat + " ms");
+  renderKeysTable();
+  renderUsageTable();
+  renderTx();
+}
+// recharge presets
+document.getElementById("recharge-presets").addEventListener("click", e => {
+  const btn = e.target.closest(".preset");
+  if (!btn) return;
+  document.querySelectorAll(".preset").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("recharge-amount").value = btn.dataset.amount;
+});
+function rechargeWallet(){
+  const raw = document.getElementById("recharge-amount").value.replace(/[^\d]/g,"");
+  const amount = parseInt(raw || "0", 10);
+  if (!amount || amount < 10000) { toast("مبلغ شارژ معتبر وارد کنید"); return; }
+  state.balance += amount;
+  state.onboarding.wallet = true;
+  const tx = JSON.parse(localStorage.getItem("brand-app-tx") || "[]");
+  tx.unshift({ label: "شارژ کیف پول", amount, status: "موفق", at: new Date().toLocaleString("fa-IR") });
+  localStorage.setItem("brand-app-tx", JSON.stringify(tx.slice(0,20)));
+  persist();
+  refreshDashboard();
+  toast("موجودی با موفقیت افزایش یافت");
+  setTimeout(() => dashboardPage("keys"), 400);
+}
+function renderTx(){
+  const body = document.getElementById("tx-body");
+  const tx = JSON.parse(localStorage.getItem("brand-app-tx") || "[]");
+  if (!tx.length) {
+    body.innerHTML = '<tr><td colspan="3"><div class="empty" style="border:0;padding:18px"><h3>هنوز تراکنشی نیست</h3><p>پس از اولین شارژ، گردش مالی اینجا دیده می‌شود.</p></div></td></tr>';
+    return;
+  }
+  body.innerHTML = tx.map(t => `<tr><td>${t.label}<div style="font-size:11px;color:var(--quiet)">${t.at}</div></td><td>${money(t.amount)}</td><td><span class="badge">${t.status}</span></td></tr>`).join("");
+}
+
+function keyWizard(step){
+  if (step === 2) {
+    const name = document.getElementById("key-name").value.trim();
+    document.getElementById("key-name-field").classList.toggle("invalid", !name);
+    if (!name) return;
+  }
+  if (step === 3) {
+    const models = [...document.querySelectorAll('input[name="models"]:checked')];
+    if (!models.length) { toast("حداقل یک مدل انتخاب کنید"); return; }
+  }
+  state.keyStep = step;
+  for (let i=1;i<=4;i++){
+    const el = document.getElementById("key-step-"+i);
+    if (el) el.hidden = i !== step;
+  }
+  document.querySelectorAll("#key-checklist button").forEach(btn => {
+    const s = Number(btn.dataset.step);
+    btn.classList.toggle("active", s === step);
+    btn.classList.toggle("done", s < step);
+    if (s < step) btn.querySelector(".check").textContent = "✓";
+    else btn.querySelector(".check").textContent = String(s);
+  });
+  if (step === 4) renderKeySummary();
+}
+function renderKeySummary(){
+  const name = document.getElementById("key-name").value.trim();
+  const project = document.getElementById("key-project").value;
+  const env = document.getElementById("key-env").value;
+  const models = [...document.querySelectorAll('input[name="models"]:checked')].map(i=>i.value).join(", ");
+  const budget = document.getElementById("key-budget").value;
+  const rpm = document.getElementById("key-rpm").value;
+  const tpm = document.getElementById("key-tpm").value;
+  document.getElementById("key-summary").innerHTML =
+    `<div><b style="color:var(--fg)">نام:</b> ${name}</div>`+
+    `<div><b style="color:var(--fg)">پروژه / محیط:</b> ${project} · <span class="ltr">${env}</span></div>`+
+    `<div><b style="color:var(--fg)">مدل‌ها:</b> <span class="ltr">${models}</span></div>`+
+    `<div><b style="color:var(--fg)">بودجه:</b> ${money(parseInt(budget||0,10))} · RPM <span class="ltr">${rpm}</span> · TPM <span class="ltr">${tpm}</span></div>`;
+}
+function randomKey(){
+  const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let s = "sk-live-";
+  for (let i=0;i<28;i++) s += chars[Math.floor(Math.random()*chars.length)];
+  return s;
+}
+function maskKey(k){
+  if (!k || k.length < 12) return "sk-****";
+  return k.slice(0,10) + "…" + k.slice(-4);
+}
+function createKey(){
+  const name = document.getElementById("key-name").value.trim();
+  if (!name) { keyWizard(1); return; }
+  const models = [...document.querySelectorAll('input[name="models"]:checked')].map(i=>i.value);
+  if (!models.length) { keyWizard(2); return; }
+  const secret = randomKey();
+  const key = {
+    name,
+    project: document.getElementById("key-project").value,
+    env: document.getElementById("key-env").value,
+    models,
+    budget: parseInt(document.getElementById("key-budget").value|| "0",10),
+    rpm: document.getElementById("key-rpm").value,
+    tpm: document.getElementById("key-tpm").value,
+    masked: maskKey(secret),
+    status: "فعال"
+  };
+  state.keys.unshift(key);
+  state.onboarding.key = true;
+  persist();
+  refreshDashboard();
+  const modal = document.getElementById("key-modal");
+  document.getElementById("secret-key").textContent = secret;
+  state.lastFocus = document.activeElement;
+  modal.classList.add("open");
+  document.getElementById("copy-key-btn").focus();
+}
+function closeKeyModal(openPlayground){
+  const modal = document.getElementById("key-modal");
+  modal.classList.remove("open");
+  document.getElementById("secret-key").textContent = "";
+  if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
+  if (openPlayground) dashboardPage("playground");
+}
+async function copyKey(){
+  const key = document.getElementById("secret-key").textContent;
+  if (!key) { toast("کلیدی برای کپی نیست"); return; }
+  try { await navigator.clipboard.writeText(key); toast("کلید در کلیپ‌بورد کپی شد"); }
+  catch(_){ toast("کپی خودکار ممکن نیست؛ کلید را دستی کپی کنید"); }
+}
+function renderKeysTable(){
+  const body = document.getElementById("keys-body");
+  if (!state.keys.length) {
+    body.innerHTML = '<tr><td colspan="5"><div class="empty" style="border:0;padding:18px"><h3>کلیدی وجود ندارد</h3><p>اولین کلید را از ویزارد بالا بسازید.</p></div></td></tr>';
+    return;
+  }
+  body.innerHTML = state.keys.map(k =>
+    `<tr><td>${k.name}</td><td class="ltr">${k.masked}</td><td>${k.project}</td><td>${money(k.budget||0)}</td><td><span class="badge">${k.status}</span></td></tr>`
+  ).join("");
+}
+function runPlayground(){
+  const prompt = document.getElementById("prompt");
+  const button = document.getElementById("run-button");
+  const r = document.getElementById("response");
+  if (!prompt.value.trim()) { prompt.focus(); toast("برای آزمایش، یک پیام وارد کنید"); return; }
+  if (!state.keys.length) { toast("ابتدا یک API Key بسازید"); dashboardPage("keys"); return; }
+  if (state.balance <= 0) { toast("موجودی کافی نیست"); dashboardPage("wallet"); return; }
+  button.disabled = true;
+  r.classList.add("loading");
+  r.textContent = "در حال ارسال درخواست…";
+  document.getElementById("latency").textContent = "…";
+  const model = document.getElementById("pg-model").value;
+  const latency = 520 + Math.floor(Math.random()*280);
+  const inTok = 18 + Math.floor(Math.random()*40);
+  const outTok = 24 + Math.floor(Math.random()*60);
+  setTimeout(() => {
+    r.classList.remove("loading");
+    const payload = {
+      id: "chatcmpl_demo_" + Math.random().toString(36).slice(2,8),
+      model,
+      content: "درخواست شما با موفقیت پردازش شد. این خروجی نمونه برای پروتوتایپ است.",
+      usage: { prompt_tokens: inTok, completion_tokens: outTok, total_tokens: inTok + outTok }
+    };
+    r.textContent = JSON.stringify(payload, null, 2);
+    document.getElementById("latency").textContent = latency + " ms";
+    document.getElementById("token-count").textContent = "tokens: " + (inTok+outTok);
+    const cost = Math.max(120, Math.round((inTok+outTok) * 2.5));
+    document.getElementById("est-cost").textContent = "هزینهٔ تخمینی: " + money(cost);
+    state.balance = Math.max(0, state.balance - cost);
+    state.usage.unshift({ at: new Date().toLocaleString("fa-IR"), model, tokens: inTok+outTok, inTok, outTok, cost, lat: latency, status: "موفق" });
+    state.onboarding.play = true;
+    button.disabled = false;
+    persist();
+    refreshDashboard();
+    toast("درخواست با موفقیت انجام شد");
+  }, TWEAK_DEFAULTS.motionMs + 400);
+}
+async function copyResponse(){
+  const text = document.getElementById("response").textContent;
+  try { await navigator.clipboard.writeText(text); toast("پاسخ کپی شد"); }
+  catch(_){ toast("کپی خودکار ممکن نیست"); }
+}
+function renderUsageTable(){
+  const body = document.getElementById("usage-body");
+  if (!state.usage.length) {
+    body.innerHTML = '<tr><td colspan="5"><div class="empty" style="border:0;padding:18px"><h3>هنوز مصرفی ثبت نشده</h3><p>پس از اولین درخواست در Playground، ردیف‌ها اینجا ظاهر می‌شوند.</p></div></td></tr>';
+    return;
+  }
+  body.innerHTML = state.usage.map(u =>
+    `<tr><td>${u.at}</td><td class="ltr">${u.model}</td><td class="ltr">${u.tokens}</td><td>${money(u.cost)}</td><td><span class="badge">${u.status}</span></td></tr>`
+  ).join("");
+}
+
+// Invoice detail modal (simple)
+function showInvoiceDetail(){
+  const m = document.createElement("div");
+  m.className = "modal open";
+  m.innerHTML = `<section class="modal-card"><h2>جزئیات فاکتور #INV-2406</h2>
+  <div style="margin:16px 0;font-size:13px;color:var(--muted)">دوره: خرداد ۱۴۰۳ · مجموع: ۱٬۲۴۰٬۰۰۰ تومان</div>
+  <div class="card" style="background:var(--bg)">جدول اقلام مصرفی (نمونه)</div>
+  <button class="btn" style="margin-top:16px" onclick="this.closest('.modal').remove()">بستن</button></section>`;
+  document.body.appendChild(m);
+  m.onclick = e => { if (e.target === m) m.remove(); };
+}
+
+// Project create (demo)
+function createProject(){
+  const name = prompt("نام پروژه جدید:", "پروژه آزمایشی");
+  if (!name) return;
+  toast("پروژه «" + name + "» ایجاد شد (دمو)");
+}
+
+// Ticket create (demo)
+function createTicket(){
+  const title = prompt("موضوع تیکت:", "سوال دربارهٔ حد TPM");
+  if (!title) return;
+  toast("تیکت ثبت شد. پاسخ ظرف ۲۴ ساعت ارسال می‌شود.");
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.getElementById("key-modal").classList.contains("open")) closeKeyModal(false);
+});
+// restore
+(function init(){
+  try {
+    const saved = JSON.parse(localStorage.getItem("brand-app-state") || "null");
+    if (saved) {
+      state.balance = saved.balance || 0;
+      state.keys = saved.keys || [];
+      state.usage = saved.usage || [];
+      state.onboarding = Object.assign(state.onboarding, saved.onboarding || {});
+    }
+  } catch(_){}
+  const view = localStorage.getItem("brand-app-view");
+  const panel = localStorage.getItem("brand-app-panel");
+  if (view) show(view);
+  if (panel && view === "dashboard") dashboardPage(panel);
+  else refreshDashboard();
+})();
+</script>
+</body>
+</html>

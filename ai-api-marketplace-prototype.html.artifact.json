@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "ai-api-marketplace-prototype.html",
+  "entry": "ai-api-marketplace-prototype.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-07-17T09:55:01.871Z",
+  "updatedAt": "2026-07-17T09:55:01.872Z",
+  "metadata": {
+    "inferred": true
+  }
+}

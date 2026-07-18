@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "fileName": "ai-platform-dashboard.html",
+  "entries": [
+    {
+      "id": "8464f272-a346-497d-9c4c-f753a9152b53",
+      "fileName": "ai-platform-dashboard.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1784337162561,
+      "source": "manual",
+      "prompt": null,
+      "size": 32482,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-8464f272-a346-497d-9c4c-f753a9152b53.html",
+      "promptSource": "manual"
+    }
+  ]
+}

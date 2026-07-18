@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "ai-platform-dashboard.html",
+  "entry": "ai-platform-dashboard.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-07-18T01:12:42.558Z",
+  "updatedAt": "2026-07-18T01:12:42.559Z",
+  "metadata": {
+    "inferred": true
+  }
+}
