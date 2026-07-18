@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "developer-saas-analytics-dashboard.html",
+  "entry": "developer-saas-analytics-dashboard.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-07-18T01:51:35.691Z",
+  "updatedAt": "2026-07-18T01:51:35.691Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

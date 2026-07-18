@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "fileName": "index.html",
+  "entries": [
+    {
+      "id": "ddd8d385-067a-4c75-8b54-013812d9dc66",
+      "fileName": "index.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1784395360574,
+      "source": "manual",
+      "prompt": null,
+      "size": 4526,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-ddd8d385-067a-4c75-8b54-013812d9dc66.html",
+      "promptSource": "manual"
+    },
+    {
+      "id": "2e2c799c-e0a5-48cf-9d07-60ad04f2ad63",
+      "fileName": "index.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1784396184110,
+      "source": "ai",
+      "prompt": "[form answers — creative-direction-brief]\n- نقش دقیق index.html در این پروژه چیست؟: صفحه فرود عمومی و مارکتینگ (Landing Page) [value: landing_page]\n- چگالی اطلاعات و اتمسفر کلی صفحه چگونه باشد؟: فضای سازمانی، باز و قابل اعتماد (Enterprise SaaS) [value: enterprise_saas]\n- برای جذب مخاطب فنی، کدام المان بصری در اولویت قرار گیرد؟ (حداکثر ۲ انتخاب): قطعه کدهای تمیز و رابط ترمینال [value: code_snippets], مینی‌محیط تست تعاملی (Playground Preview) [value: live_playground]",
+      "size": 30602,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-2e2c799c-e0a5-48cf-9d07-60ad04f2ad63.html",
+      "promptSource": "message"
+    },
+    {
+      "id": "f30212e1-0b60-4781-b2e2-97d48d8b079d",
+      "fileName": "index.html",
+      "version": 3,
+      "label": "Version 3",
+      "createdAt": 1784396493343,
+      "source": "ai",
+      "prompt": "ایت متن ها هم رنگشون بده و دیپه نمیشن",
+      "size": 30660,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0003-f30212e1-0b60-4781-b2e2-97d48d8b079d.html",
+      "promptSource": "message"
+    }
+  ]
+}

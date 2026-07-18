@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[BRAND_NAME] - پلتفرم یکپارچه API هوش مصنوعی</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0C0D;
+      --surface: #111419;
+      --card: #151A21;
+      --primary: #25A3E2;
+      --primary-hover: #42B5EF;
+      --primary-subtle: rgba(37, 163, 226, 0.12);
+      --text-main: #F5F7FA;
+      --text-sec: #9BA6B2;
+      --text-muted: #687482;
+      --border: #252C35;
+      --success: #2CCB8C;
+      --warn: #F5B942;
+      --error: #F06464;
+      
+      --font-fa: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      
+      --radius: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.2s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Utilities */
+    .font-mono { font-family: var(--font-mono); }
+    .ltr { direction: ltr; display: inline-block; }
+    .text-sec { color: var(--text-sec); }
+    .text-muted { color: var(--text-muted); }
+    .text-primary { color: var(--primary); }
+    .text-success { color: var(--success); }
+    .text-error { color: var(--error); }
+    .text-sm { font-size: 12px; }
+    .text-lg { font-size: 16px; }
+    .text-xl { font-size: 20px; font-weight: 600; }
+    .text-2xl { font-size: 24px; font-weight: 700; }
+    
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .gap-2 { gap: 8px; }
+    .gap-4 { gap: 16px; }
+    .gap-6 { gap: 24px; }
+    .gap-8 { gap: 32px; }
+    
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+    
+    .p-4 { padding: 16px; }
+    .p-6 { padding: 24px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-8 { margin-top: 32px; }
+    .mb-4 { margin-bottom: 16px; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    
+    .hidden { display: none !important; }
+
+    /* Components */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      outline: none;
+      gap: 8px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 0 16px var(--primary-subtle);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface);
+      border-color: var(--text-sec);
+    }
+
+    .btn-danger {
+      background: transparent;
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(240, 100, 100, 0.1);
+    }
+
+    .input, .select {
+      width: 100%;
+      height: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      padding: 0 12px;
+      font-family: inherit;
+      transition: var(--transition);
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-subtle);
+    }
+    .input.font-mono { font-family: var(--font-mono); direction: ltr; text-align: left; }
+    
+    .label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-sec);
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .badge-success { background: rgba(44, 203, 140, 0.1); color: var(--success); border-color: rgba(44, 203, 140, 0.2); }
+    .badge-primary { background: var(--primary-subtle); color: var(--primary); border-color: rgba(37, 163, 226, 0.2); }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    th {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-sec);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    
+    /* Layouts */
+    .app-container {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    
+    .sidebar {
+      width: 240px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    
+    .sidebar-header {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 18px;
+    }
+    
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 10px 24px;
+      color: var(--text-sec);
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      user-select: none;
+    }
+    .nav-item:hover { color: var(--text-main); background: rgba(255,255,255,0.02); }
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-subtle);
+      border-right: 3px solid var(--primary);
+      padding-right: 21px;
+    }
+    
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    
+    .topbar {
+      height: 64px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      flex-shrink: 0;
+    }
+    
+    .page-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 500px;
+      transform: translateY(10px) scale(0.98);
+      transition: var(--transition);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .modal-overlay.active .modal { transform: translateY(0) scale(1); }
+    
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body { padding: 24px; }
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      background: var(--surface);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    /* Landing Specific */
+    .landing-header {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      height: 72px;
+      background: rgba(11, 12, 13, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(24px, calc((100% - 1200px) / 2));
+      z-index: 100;
+    }
+    .hero-section {
+      padding: 160px 24px 80px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .trust-bar {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    
+    /* Code block */
+    .code-block {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #A6ACCD;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+    }
+    .code-string { color: #89DDFF; }
+    .code-keyword { color: #C792EA; }
+
+    /* Playground chat */
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 500px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .msg {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+    }
+    .msg-user {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+    .msg-ai {
+      background: var(--primary-subtle);
+      border: 1px solid rgba(37, 163, 226, 0.2);
+      align-self: flex-end;
+    }
+    .chat-input-area {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    .mobile-nav { display: none; }
+    @media (max-width: 1024px) {
+      .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .app-container { flex-direction: column; }
+      .sidebar { display: none; }
+      .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0; right: 0; left: 0;
+        height: 64px;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        z-index: 50;
+        justify-content: space-around;
+        align-items: center;
+        padding: 0 8px;
+        overflow-x: auto;
+      }
+      .mobile-nav .nav-item {
+        flex-direction: column;
+        padding: 8px;
+        font-size: 11px;
+        border: none !important;
+        gap: 4px;
+      }
+      .mobile-nav .nav-item.active { background: transparent; }
+      .page-content { padding: 16px; padding-bottom: 80px; }
+      .topbar { padding: 0 16px; }
+      .grid-cols-4, .grid-cols-3, .grid-cols-2 { grid-template-columns: 1fr; }
+      .trust-bar { flex-direction: column; align-items: center; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LANDING VIEW ================= -->
+  <div id="view-landing" class="h-full w-full" style="overflow-y: auto;">
+    <header class="landing-header">
+      <div class="text-xl font-mono ltr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px; margin-left:8px; display:inline-block; vertical-align:middle"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> [BRAND_NAME]</div>
+      <div class="flex items-center gap-6 hidden-mobile">
+        <a href="#" class="text-sec" onclick="event.preventDefault()">مدل‌ها</a>
+        <a href="#" class="text-sec" onclick="event.preventDefault()">مستندات API</a>
+        <a href="#" class="text-sec" onclick="event.preventDefault()">قیمت‌گذاری</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="btn btn-secondary" onclick="app.navigate('auth')">ورود</button>
+        <button class="btn btn-primary" onclick="app.navigate('auth')">ساخت حساب</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="badge badge-primary mb-4">یک API برای ده‌ها مدل هوش مصنوعی</div>
+        <h1 class="text-2xl mt-4 mb-4" style="font-size: 40px; line-height: 1.2;">به مدل‌های برتر هوش مصنوعی<br>با یک API متصل شوید</h1>
+        <p class="text-sec text-lg mb-8" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+          دسترسی یکپارچه به OpenAI، Anthropic، Google و مدل‌های متن‌باز. بدون نیاز به تحریم‌شکن، با پرداخت ریالی و کنترل دقیق مصرف.
+        </p>
+        <div class="flex justify-center gap-4">
+          <button class="btn btn-primary" style="height: 48px; padding: 0 32px; font-size: 16px;" onclick="app.navigate('auth')">شروع رایگان</button>
+          <button class="btn btn-secondary" style="height: 48px; padding: 0 32px; font-size: 16px;">مستندات اتصال</button>
+        </div>
+      </section>
+
+      <section class="trust-bar">
+        <div class="flex items-center gap-2">
+          <span class="text-primary">●</span>
+          <span class="text-sm">سازگاری کامل با کلاینت OpenAI</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-success">●</span>
+          <span class="text-sm">آپتایم ۹۹.۹٪ زیرساخت ابری</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-primary">●</span>
+          <span class="text-sm">محدودسازی دسترسی و کنترل هزینه هر کلید</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= AUTH VIEW ================= -->
+  <div id="view-auth" class="hidden h-full w-full flex items-center justify-center">
+    <div class="card" style="width: 100%; max-width: 400px;">
+      <h2 class="text-xl mb-2">ورود به پنل کاربری</h2>
+      <p class="text-sec text-sm mb-6">برای دسترسی به کلیدها و داشبورد وارد شوید.</p>
+      
+      <form id="auth-form" onsubmit="event.preventDefault(); app.handleLogin();">
+        <div class="mb-4">
+          <label class="label">ایمیل</label>
+          <input type="email" class="input font-mono" id="auth-email" placeholder="name@company.com" required dir="ltr">
+        </div>
+        <div class="mb-6">
+          <label class="label">رمز عبور</label>
+          <input type="password" class="input font-mono" id="auth-password" placeholder="••••••••" required dir="ltr">
+        </div>
+        <div id="auth-error" class="text-error text-sm mb-4 hidden">ایمیل یا رمز عبور نامعتبر است.</div>
+        <button type="submit" class="btn btn-primary w-full">ورود به داشبورد</button>
+      </form>
+      <div class="mt-4 text-center text-sm text-sec">
+        حساب کاربری ندارید؟ <a href="#" class="text-primary" onclick="event.preventDefault()">ثبت‌نام کنید</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD VIEW ================= -->
+  <div id="view-dashboard" class="hidden app-container">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header font-mono ltr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> [BRAND_NAME]</div>
+      <nav class="flex-col py-2" id="sidebar-nav">
+        <!-- Generated by JS -->
+      </nav>
+    </aside>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav" id="mobile-nav">
+      <!-- Generated by JS -->
+    </nav>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="text-lg font-500" id="topbar-title">نمای کلی</div>
+        <div class="flex items-center gap-4">
+          <div class="text-sm text-sec"><span class="font-mono ltr">72,500 ﷼</span> موجودی</div>
+          <button class="btn btn-secondary text-sm" style="height: 32px;" onclick="app.navigate('landing')">خروج</button>
+        </div>
+      </header>
+
+      <main class="page-content" id="dashboard-content">
+        <!-- Panels injected here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+  <!-- Create Key Modal -->
+  <div id="modal-create-key" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg">ساخت کلید API جدید</h3>
+        <button class="btn-secondary" style="border:none; background:transparent; font-size:20px; cursor:pointer;" onclick="app.closeModal('modal-create-key')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-4">
+          <label class="label">نام کلید</label>
+          <input type="text" class="input" id="key-name" placeholder="مثلاً Production App" required>
+        </div>
+        <div class="mb-4">
+          <label class="label">پروژه</label>
+          <select class="select" id="key-project">
+            <option value="default">پروژه پیش‌فرض (Default)</option>
+            <option value="prod">وب‌سایت اصلی</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="label">مدل‌های مجاز</label>
+          <select class="select" id="key-models">
+            <option value="all">همه مدل‌ها</option>
+            <option value="gpt4">فقط خانواده GPT-4</option>
+            <option value="claude">فقط خانواده Claude 3</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="label">محدودیت هزینه (ماهانه)</label>
+            <input type="number" class="input font-mono" placeholder="بدون محدودیت">
+          </div>
+          <div>
+            <label class="label">محدودیت درخواست (RPM)</label>
+            <input type="number" class="input font-mono" placeholder="مثلاً 60">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="app.closeModal('modal-create-key')">انصراف</button>
+        <button class="btn btn-primary" onclick="app.generateKey()">ساخت کلید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Show Secret Key Modal -->
+  <div id="modal-secret-key" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-lg">کلید API ساخته شد</h3>
+        <button class="btn-secondary" style="border:none; background:transparent; font-size:20px; cursor:pointer;" onclick="app.closeModal('modal-secret-key')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="card mb-4" style="background: rgba(245, 185, 66, 0.1); border-color: rgba(245, 185, 66, 0.2);">
+          <div class="text-warn text-sm font-500 mb-2">⚠️ هشدار امنیتی</div>
+          <p class="text-sm">این کلید فقط <strong>همین یک‌بار</strong> نمایش داده می‌شود. لطفاً آن را در محلی امن ذخیره کنید. در صورت گم شدن، باید کلید جدیدی بسازید.</p>
+        </div>
+        <label class="label">کلید مخفی (Secret Key)</label>
+        <div class="flex gap-2">
+          <input type="text" class="input font-mono" id="secret-key-display" readonly value="">
+          <button class="btn btn-secondary" onclick="app.copySecret()">کپی</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="app.closeModal('modal-secret-key')">متوجه شدم، ببند</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    const app = {
+      state: {
+        currentView: 'landing',
+        currentPanel: 'overview',
+        secretKeyTemp: ''
+      },
+      
+      navItems: [
+        { id: 'overview', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>', label: 'نمای کلی' },
+        { id: 'keys', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>', label: 'API Keyها' },
+        { id: 'models', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>', label: 'مدل‌ها' },
+        { id: 'playground', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>', label: 'Playground' },
+        { id: 'usage', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>', label: 'مصرف و هزینه' },
+        { id: 'wallet', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a8 8 0 0 1-5.21 6.67l-.27.1a1 1 0 0 1-.67.01l-1.9-.6a2 2 0 0 0-1.4 0l-1.9.6a1 1 0 0 1-.67-.01L4 18M14 8h.01"/><rect width="6" height="8" x="18" y="11" rx="2"/></svg>', label: 'کیف پول' },
+        { id: 'invoices', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17V7"/></svg>', label: 'صورتحساب‌ها' },
+        { id: 'projects', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>', label: 'پروژه‌ها' },
+        { id: 'tickets', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>', label: 'تیکت‌ها' },
+        { id: 'settings', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>', label: 'تنظیمات' }
+      ],
+
+      panels: {
+        'overview': \`
+          <div class="grid grid-cols-4 gap-4 mb-8">
+            <div class="card flex-col gap-2">
+              <span class="text-sec text-sm">موجودی کیف پول</span>
+              <span class="text-xl font-mono ltr text-primary">72,500 ﷼</span>
+            </div>
+            <div class="card flex-col gap-2">
+              <span class="text-sec text-sm">مصرف این ماه</span>
+              <span class="text-xl font-mono ltr">12,400 ﷼</span>
+            </div>
+            <div class="card flex-col gap-2">
+              <span class="text-sec text-sm">کل درخواست‌ها</span>
+              <span class="text-xl font-mono ltr">1,245</span>
+            </div>
+            <div class="card flex-col gap-2">
+              <span class="text-sec text-sm">میانگین تاخیر</span>
+              <span class="text-xl font-mono ltr text-success">420ms</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="card">
+              <h3 class="text-lg mb-4">اقدامات سریع</h3>
+              <div class="flex gap-4">
+                <button class="btn btn-primary" onclick="app.openModal('modal-create-key')">ساخت API Key</button>
+                <button class="btn btn-secondary" onclick="app.switchPanel('playground')">تست در Playground</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="text-lg mb-4">وضعیت سرویس</h3>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm">API Gateway</span>
+                <span class="badge badge-success">عملیاتی</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm">Anthropic API</span>
+                <span class="badge badge-success">عملیاتی</span>
+              </div>
+            </div>
+          </div>
+        \`,
+        'keys': \`
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl">مدیریت کلیدها</h2>
+            <button class="btn btn-primary" onclick="app.openModal('modal-create-key')">ساخت کلید جدید</button>
+          </div>
+          <div class="card" style="padding:0; overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>نام کلید</th>
+                  <th>کلید (مخفی)</th>
+                  <th>پروژه</th>
+                  <th>مصرف (ماه)</th>
+                  <th>وضعیت</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Production App</td>
+                  <td class="font-mono ltr text-sm">sk-brnd-...4f8a</td>
+                  <td>Default</td>
+                  <td class="font-mono ltr">8,200 ﷼</td>
+                  <td><span class="badge badge-success">فعال</span></td>
+                  <td><button class="btn btn-secondary text-sm" style="height:28px;">ویرایش</button></td>
+                </tr>
+                <tr>
+                  <td>Test Script</td>
+                  <td class="font-mono ltr text-sm">sk-brnd-...9b2c</td>
+                  <td>Default</td>
+                  <td class="font-mono ltr">4,200 ﷼</td>
+                  <td><span class="badge badge-success">فعال</span></td>
+                  <td><button class="btn btn-secondary text-sm" style="height:28px;">ویرایش</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        \`,
+        'models': \`
+          <h2 class="text-xl mb-6">مدل‌های در دسترس</h2>
+          <div class="grid grid-cols-3 gap-4">
+            <!-- GPT-4o -->
+            <div class="card flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <div class="font-mono ltr font-500">gpt-4o</div>
+                  <span class="badge badge-primary">OpenAI</span>
+                </div>
+                <p class="text-sm text-sec mb-4">مدل پرچمدار و سریع با قابلیت چندوجهی.</p>
+                <div class="flex-col gap-1 text-sm font-mono ltr mb-4">
+                  <div class="flex justify-between"><span class="text-sec">Input:</span><span>250 ﷼ / 1k</span></div>
+                  <div class="flex justify-between"><span class="text-sec">Output:</span><span>1,000 ﷼ / 1k</span></div>
+                  <div class="flex justify-between"><span class="text-sec">Context:</span><span>128k</span></div>
+                </div>
+              </div>
+              <button class="btn btn-secondary w-full" onclick="app.switchPanel('playground')">تست مدل</button>
+            </div>
+            <!-- Claude 3.5 Sonnet -->
+            <div class="card flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <div class="font-mono ltr font-500 text-sm">claude-3-5-sonnet</div>
+                  <span class="badge badge-primary">Anthropic</span>
+                </div>
+                <p class="text-sm text-sec mb-4">هوشمندترین مدل برای کدنویسی و تحلیل پیچیده.</p>
+                <div class="flex-col gap-1 text-sm font-mono ltr mb-4">
+                  <div class="flex justify-between"><span class="text-sec">Input:</span><span>150 ﷼ / 1k</span></div>
+                  <div class="flex justify-between"><span class="text-sec">Output:</span><span>750 ﷼ / 1k</span></div>
+                  <div class="flex justify-between"><span class="text-sec">Context:</span><span>200k</span></div>
+                </div>
+              </div>
+              <button class="btn btn-secondary w-full" onclick="app.switchPanel('playground')">تست مدل</button>
+            </div>
+            <!-- Llama 3 -->
+            <div class="card flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <div class="font-mono ltr font-500 text-sm">llama-3.1-70b</div>
+                  <span class="badge badge-primary">Meta</span>
+                </div>
+                <p class="text-sm text-sec mb-4">مدل متن‌باز قدرتمند و مقرون به صرفه.</p>
+                <div class="flex-col gap-1 text-sm font-mono ltr mb-4">
+                  <div class="flex justify-between"><span class="text-sec">Input:</span><span>40 ﷼ / 1k</span></div>
+                  <div class="flex justify-between"><span class="text-sec">Output:</span><span>40 ﷼ / 1k</span></div>
+                  <div class="flex justify-between"><span class="text-sec">Context:</span><span>128k</span></div>
+                </div>
+              </div>
+              <button class="btn btn-secondary w-full" onclick="app.switchPanel('playground')">تست مدل</button>
+            </div>
+          </div>
+        \`,
+        'playground': \`
+          <div class="flex gap-6 h-full" style="min-height: 600px;">
+            <div class="flex-col flex-1 gap-4">
+              <div class="chat-container">
+                <div class="chat-messages" id="pg-chat">
+                  <div class="msg msg-ai">سلام! من یک دستیار هوش مصنوعی هستم. چطور می‌توانم کمک کنم؟</div>
+                </div>
+                <div class="chat-input-area">
+                  <input type="text" class="input flex-1" id="pg-input" placeholder="پیام خود را بنویسید..." onkeypress="if(event.key==='Enter') app.sendPlaygroundMsg()">
+                  <button class="btn btn-primary" id="pg-send-btn" onclick="app.sendPlaygroundMsg()">ارسال</button>
+                </div>
+              </div>
+            </div>
+            <div class="w-full" style="max-width: 300px;">
+              <div class="card flex-col gap-4">
+                <h3 class="text-lg">تنظیمات درخواست</h3>
+                <div>
+                  <label class="label">مدل</label>
+                  <select class="select font-mono ltr">
+                    <option>gpt-4o</option>
+                    <option>claude-3-5-sonnet</option>
+                    <option>llama-3.1-70b</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label">System Prompt</label>
+                  <textarea class="input" style="height: 100px; resize:none;" placeholder="You are a helpful assistant."></textarea>
+                </div>
+                <div>
+                  <label class="label">Temperature (0.7)</label>
+                  <input type="range" min="0" max="2" step="0.1" value="0.7" class="w-full">
+                </div>
+                <div class="pt-4 border-t" style="border-top: 1px solid var(--border);">
+                  <div class="flex justify-between text-sm mb-2"><span class="text-sec">هزینه تخمینی:</span><span class="font-mono ltr">0 ﷼</span></div>
+                  <div class="flex justify-between text-sm"><span class="text-sec">توکن مصرفی:</span><span class="font-mono ltr">0</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        \`,
+        'usage': \`
+          <h2 class="text-xl mb-6">تحلیل مصرف</h2>
+          <div class="card mb-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="text-lg">هزینه ۳۰ روز گذشته</h3>
+              <select class="select" style="width: auto; height: 32px;"><option>همه مدل‌ها</option></select>
+            </div>
+            <!-- Mock Chart Area -->
+            <div class="w-full bg-surface rounded flex items-end justify-between p-4" style="height: 200px; background: var(--surface); border-radius: var(--radius-sm); border: 1px dashed var(--border);">
+              <div class="text-sec text-sm text-center w-full">نمودار میله‌ای مصرف روزانه در این ناحیه رندر می‌شود</div>
+            </div>
+          </div>
+          <div class="card" style="padding:0; overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>تاریخ</th>
+                  <th>مدل</th>
+                  <th>کلید</th>
+                  <th>توکن (In/Out)</th>
+                  <th>هزینه</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono ltr text-sm">2026-07-18 10:42</td>
+                  <td class="font-mono ltr text-sm">gpt-4o</td>
+                  <td>Production</td>
+                  <td class="font-mono ltr text-sm">450 / 820</td>
+                  <td class="font-mono ltr text-sm">115 ﷼</td>
+                </tr>
+                <tr>
+                  <td class="font-mono ltr text-sm">2026-07-18 10:35</td>
+                  <td class="font-mono ltr text-sm">claude-3-5</td>
+                  <td>Production</td>
+                  <td class="font-mono ltr text-sm">120 / 45</td>
+                  <td class="font-mono ltr text-sm">32 ﷼</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        \`,
+        'wallet': \`
+          <h2 class="text-xl mb-6">کیف پول و موجودی</h2>
+          <div class="grid grid-cols-2 gap-6 mb-6">
+            <div class="card">
+              <div class="text-sec mb-2">موجودی فعلی قابل برداشت</div>
+              <div class="text-2xl font-mono ltr text-primary mb-6">72,500 ﷼</div>
+              <div class="flex gap-2">
+                <input type="number" class="input font-mono ltr" placeholder="مبلغ (ریال)" value="500000">
+                <button class="btn btn-primary" style="white-space: nowrap;">افزایش موجودی</button>
+              </div>
+            </div>
+            <div class="card flex-col justify-center gap-4">
+              <div class="flex justify-between items-center p-3" style="background: var(--surface); border-radius: var(--radius-sm);">
+                <span>شارژ خودکار</span>
+                <span class="badge badge-success">غیرفعال</span>
+              </div>
+              <p class="text-sm text-sec">با فعال‌سازی شارژ خودکار، سرویس شما هیچ‌گاه به دلیل کمبود موجودی قطع نخواهد شد.</p>
+              <button class="btn btn-secondary w-full">تنظیم شارژ خودکار</button>
+            </div>
+          </div>
+          <h3 class="text-lg mb-4">تراکنش‌های اخیر</h3>
+          <div class="card" style="padding:0;">
+            <table>
+              <thead><tr><th>تاریخ</th><th>مبلغ</th><th>نوع</th><th>وضعیت</th></tr></thead>
+              <tbody>
+                <tr><td class="font-mono ltr text-sm">2026-07-01</td><td class="font-mono ltr text-sm text-success">+ 500,000 ﷼</td><td>شارژ کیف پول (درگاه)</td><td><span class="badge badge-success">موفق</span></td></tr>
+                <tr><td class="font-mono ltr text-sm">2026-06-01</td><td class="font-mono ltr text-sm text-success">+ 200,000 ﷼</td><td>شارژ کیف پول (درگاه)</td><td><span class="badge badge-success">موفق</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        \`,
+        'invoices': \`
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl">صورتحساب‌های رسمی</h2>
+            <button class="btn btn-secondary">دریافت خروجی Excel</button>
+          </div>
+          <div class="card" style="padding:0; overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>شماره صورتحساب</th>
+                  <th>دوره زمانی</th>
+                  <th>مبلغ کل (ریال)</th>
+                  <th>وضعیت پرداخت</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono ltr text-sm">INV-2026-06</td>
+                  <td class="font-mono ltr text-sm">2026-06-01 - 2026-06-30</td>
+                  <td class="font-mono ltr">145,000</td>
+                  <td><span class="badge badge-success">پرداخت شده (از کیف پول)</span></td>
+                  <td><button class="btn btn-secondary text-sm" style="height: 28px;">دانلود PDF</button></td>
+                </tr>
+                <tr>
+                  <td class="font-mono ltr text-sm">INV-2026-05</td>
+                  <td class="font-mono ltr text-sm">2026-05-01 - 2026-05-31</td>
+                  <td class="font-mono ltr">210,500</td>
+                  <td><span class="badge badge-success">پرداخت شده</span></td>
+                  <td><button class="btn btn-secondary text-sm" style="height: 28px;">دانلود PDF</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        \`,
+        'projects': \`
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl">مدیریت پروژه‌ها</h2>
+            <button class="btn btn-primary">ایجاد پروژه جدید</button>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="card flex-col gap-4">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="text-lg">پروژه پیش‌فرض (Default)</h3>
+                  <span class="text-sm text-sec">محیط: Production</span>
+                </div>
+                <span class="badge badge-success">فعال</span>
+              </div>
+              <div class="pt-4 border-t" style="border-top: 1px solid var(--border);">
+                <div class="flex justify-between text-sm mb-2"><span class="text-sec">تعداد کلیدها:</span><span class="font-mono ltr">2</span></div>
+                <div class="flex justify-between text-sm mb-4"><span class="text-sec">مصرف این ماه:</span><span class="font-mono ltr">12,400 ﷼</span></div>
+                <button class="btn btn-secondary w-full">تنظیمات پروژه</button>
+              </div>
+            </div>
+            <div class="card flex-col gap-4 flex items-center justify-center border-dashed" style="border-style: dashed; cursor: pointer; background: transparent;">
+              <span class="text-2xl text-sec mb-2">+</span>
+              <span class="text-sec font-500">ایجاد پروژه جدید</span>
+            </div>
+          </div>
+        \`,
+        'tickets': \`
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl">پشتیبانی و تیکت‌ها</h2>
+            <button class="btn btn-primary">ثبت تیکت جدید</button>
+          </div>
+          <div class="card" style="padding:0; overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>شناسه</th>
+                  <th>موضوع</th>
+                  <th>دسته‌بندی</th>
+                  <th>آخرین بروزرسانی</th>
+                  <th>وضعیت</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono ltr text-sm">#1024</td>
+                  <td>درخواست افزایش Rate Limit مدل GPT-4</td>
+                  <td>فنی / محدودیت‌ها</td>
+                  <td class="font-mono ltr text-sm">2026-07-10</td>
+                  <td><span class="badge" style="background: var(--surface); color: var(--text-sec);">بسته شده</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        \`,
+        'settings': \`
+          <h2 class="text-xl mb-6">تنظیمات حساب کاربری</h2>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="card flex-col gap-4">
+              <h3 class="text-lg mb-2">اطلاعات پروفایل</h3>
+              <div>
+                <label class="label">نام کامل</label>
+                <input type="text" class="input" value="توسعه دهنده">
+              </div>
+              <div>
+                <label class="label">آدرس ایمیل</label>
+                <input type="email" class="input font-mono ltr" value="developer@company.com" disabled>
+              </div>
+              <button class="btn btn-primary mt-2 w-full">ذخیره تغییرات</button>
+            </div>
+            <div class="card flex-col gap-4">
+              <h3 class="text-lg mb-2">امنیت حساب</h3>
+              <div class="flex justify-between items-center p-3" style="background: var(--surface); border-radius: var(--radius-sm);">
+                <div>
+                  <div class="font-500">احراز هویت دو مرحله‌ای (2FA)</div>
+                  <div class="text-sm text-sec">با استفاده از نرم‌افزار Authenticator</div>
+                </div>
+                <button class="btn btn-secondary text-sm" style="height: 32px;">فعال‌سازی</button>
+              </div>
+              <div class="pt-4 border-t" style="border-top: 1px solid var(--border);">
+                <button class="btn btn-secondary w-full">تغییر رمز عبور</button>
+              </div>
+            </div>
+          </div>
+        \`
+      },
+
+      init() {
+        this.renderNav();
+        // Keyboard accessibility for modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.active').forEach(el => {
+              this.closeModal(el.id);
+            });
+          }
+        });
+      },
+
+      renderNav() {
+        const deskNav = document.getElementById('sidebar-nav');
+        const mobNav = document.getElementById('mobile-nav');
+        deskNav.innerHTML = '';
+        mobNav.innerHTML = '';
+
+        this.navItems.forEach(item => {
+          // Desktop
+          const a = document.createElement('a');
+          a.className = \`nav-item \${this.state.currentPanel === item.id ? 'active' : ''}\`;
+          a.onclick = (e) => { e.preventDefault(); this.switchPanel(item.id); };
+          a.innerHTML = \`<span style="margin-left: 12px; font-size: 16px;">\${item.icon}</span> \${item.label}\`;
+          deskNav.appendChild(a);
+
+          // Mobile (Skip Settings/Tickets for space if needed, but we keep them scrollable)
+          const ma = document.createElement('a');
+          ma.className = \`nav-item \${this.state.currentPanel === item.id ? 'active' : ''}\`;
+          ma.onclick = (e) => { e.preventDefault(); this.switchPanel(item.id); };
+          ma.innerHTML = \`<span style="font-size: 18px;">\${item.icon}</span><span>\${item.label}</span>\`;
+          mobNav.appendChild(ma);
+        });
+      },
+
+      navigate(view) {
+        document.getElementById('view-landing').classList.add('hidden');
+        document.getElementById('view-auth').classList.add('hidden');
+        document.getElementById('view-dashboard').classList.add('hidden');
+        
+        document.getElementById(\`view-\${view}\`).classList.remove('hidden');
+        this.state.currentView = view;
+        
+        if (view === 'dashboard') {
+          this.switchPanel('overview');
+        }
+      },
+
+      handleLogin() {
+        // Simulate auth
+        const btn = document.querySelector('#auth-form button');
+        btn.disabled = true;
+        btn.textContent = 'در حال ورود...';
+        
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = 'ورود به داشبورد';
+          this.navigate('dashboard');
+        }, 600);
+      },
+
+      switchPanel(panelId) {
+        this.state.currentPanel = panelId;
+        this.renderNav();
+        
+        const titleMap = this.navItems.reduce((acc, curr) => ({...acc, [curr.id]: curr.label}), {});
+        document.getElementById('topbar-title').textContent = titleMap[panelId] || panelId;
+        
+        const contentArea = document.getElementById('dashboard-content');
+        contentArea.innerHTML = this.panels[panelId] || '<div>در حال ساخت...</div>';
+      },
+
+      openModal(id) {
+        document.getElementById(id).classList.add('active');
+        if (id === 'modal-create-key') {
+          document.getElementById('key-name').focus();
+        }
+      },
+
+      closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+        if (id === 'modal-secret-key') {
+          // Clear security sensitive data on close
+          document.getElementById('secret-key-display').value = '';
+          this.state.secretKeyTemp = '';
+        }
+      },
+
+      generateKey() {
+        // Simulate generation
+        const mockKey = 'sk-[BRAND_NAME]-' + Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+        this.state.secretKeyTemp = mockKey;
+        
+        this.closeModal('modal-create-key');
+        
+        setTimeout(() => {
+          document.getElementById('secret-key-display').value = this.state.secretKeyTemp;
+          this.openModal('modal-secret-key');
+          // Reset form
+          document.getElementById('key-name').value = '';
+        }, 300);
+      },
+
+      copySecret() {
+        const input = document.getElementById('secret-key-display');
+        input.select();
+        document.execCommand('copy');
+        
+        const btn = input.nextElementSibling;
+        const originalText = btn.textContent;
+        btn.textContent = 'کپی شد!';
+        btn.classList.replace('btn-secondary', 'btn-primary');
+        
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.replace('btn-primary', 'btn-secondary');
+        }, 2000);
+      },
+
+      sendPlaygroundMsg() {
+        const input = document.getElementById('pg-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const chat = document.getElementById('pg-chat');
+        const btn = document.getElementById('pg-send-btn');
+        
+        // Add user msg
+        chat.innerHTML += \`<div class="msg msg-user">\${text}</div>\`;
+        input.value = '';
+        input.disabled = true;
+        btn.disabled = true;
+        btn.textContent = '...';
+        
+        // Scroll bottom
+        chat.scrollTop = chat.scrollHeight;
+
+        // Simulate AI response
+        setTimeout(() => {
+          chat.innerHTML += \`<div class="msg msg-ai">درخواست شما دریافت شد. در محیط واقعی اینجا خروجی استریم مدل نمایش داده می‌شود.</div>\`;
+          input.disabled = false;
+          btn.disabled = false;
+          btn.textContent = 'ارسال';
+          chat.scrollTop = chat.scrollHeight;
+          input.focus();
+        }, 1000);
+      }
+    };
+
+    // Initialize
+    app.init();
+  </script>
+</body>
+</html>

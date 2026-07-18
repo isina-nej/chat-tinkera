@@ -15,6 +15,20 @@
       "kind": "html",
       "contentPath": "0001-8464f272-a346-497d-9c4c-f753a9152b53.html",
       "promptSource": "manual"
+    },
+    {
+      "id": "331037a1-76ac-4c2a-8e5b-f8e15524cff4",
+      "fileName": "ai-platform-dashboard.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1784395429644,
+      "source": "ai",
+      "prompt": "Continue from the stopped or incomplete turn. Read the conversation, current project files, and any visible errors, then take the next concrete step. If a primary artifact already exists, update it in place; otherwise create the missing primary artifact and summarize what changed.",
+      "size": 71488,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-331037a1-76ac-4c2a-8e5b-f8e15524cff4.html",
+      "promptSource": "message"
     }
   ]
 }

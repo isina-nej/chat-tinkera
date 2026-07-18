@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "fileName": "desktop.html",
+  "entries": [
+    {
+      "id": "e0666525-f8ca-4b00-9f5d-9cf88749a2bd",
+      "fileName": "desktop.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1784395464112,
+      "source": "manual",
+      "prompt": null,
+      "size": 27862,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-e0666525-f8ca-4b00-9f5d-9cf88749a2bd.html",
+      "promptSource": "manual"
+    }
+  ]
+}

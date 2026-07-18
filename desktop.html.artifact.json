@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "desktop.html",
+  "entry": "desktop.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-07-18T17:24:24.102Z",
+  "updatedAt": "2026-07-18T17:24:24.102Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

@@ -43,6 +43,20 @@
       "kind": "html",
       "contentPath": "0003-4ac5f1eb-4eee-4406-a3ea-b32f982c65c1.html",
       "promptSource": "manual"
+    },
+    {
+      "id": "550c779f-6808-47ea-bc3c-2e6d6d48b57f",
+      "fileName": "ai-api-marketplace-app.html",
+      "version": 4,
+      "label": "Version 4",
+      "createdAt": 1784396493344,
+      "source": "ai",
+      "prompt": "ایت متن ها هم رنگشون بده و دیپه نمیشن",
+      "size": 50372,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0004-550c779f-6808-47ea-bc3c-2e6d6d48b57f.html",
+      "promptSource": "message"
     }
   ]
 }

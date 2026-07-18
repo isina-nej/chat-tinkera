@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تینکرا - لانچر پلتفرم‌ها</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: oklch(99% 0.002 240);
+      --surface: oklch(100% 0 0);
+      --fg: oklch(18% 0.012 250);
+      --muted: oklch(54% 0.012 250);
+      --border: oklch(92% 0.005 250);
+      --accent: oklch(58% 0.18 255);
+    }
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: rgb(250, 250, 250); /* fallback */
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+  <div class="max-w-2xl w-full bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-inner">
+        T
+      </div>
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">پلتفرم ارتباطی تینکرا (Tinkera)</h1>
+        <p class="text-gray-500 mt-1">نسخه‌های مختلف رابط کاربری را برای بررسی انتخاب کنید.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <a href="desktop.html" class="block p-6 rounded-xl border border-gray-200 hover:border-blue-500 hover:shadow-md transition-all group bg-gray-50 hover:bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-blue-500 opacity-0 group-hover:opacity-5 transition-opacity"></div>
+        <div class="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center mb-4 text-gray-700 group-hover:text-blue-600 border border-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+        </div>
+        <h2 class="font-semibold text-lg mb-1">نسخه دسکتاپ</h2>
+        <p class="text-sm text-gray-500 leading-relaxed">ساختار سه‌ستونه با پنل‌های کشویی و محیط چت کامل. (آماده)</p>
+      </a>
+
+      <a href="#" class="block p-6 rounded-xl border border-gray-100 opacity-50 cursor-not-allowed bg-gray-50 relative overflow-hidden">
+        <div class="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center mb-4 text-gray-400 border border-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+        </div>
+        <h2 class="font-semibold text-lg mb-1">نسخه تبلت</h2>
+        <p class="text-sm text-gray-500 leading-relaxed">ساختار تطبیقی دو ستونه. (در دست ساخت)</p>
+        <span class="absolute top-4 left-4 text-[10px] font-bold uppercase tracking-wider bg-gray-200 text-gray-500 px-2 py-1 rounded">Soon</span>
+      </a>
+
+      <a href="#" class="block p-6 rounded-xl border border-gray-100 opacity-50 cursor-not-allowed bg-gray-50 relative overflow-hidden">
+        <div class="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center mb-4 text-gray-400 border border-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h2 class="font-semibold text-lg mb-1">نسخه موبایل</h2>
+        <p class="text-sm text-gray-500 leading-relaxed">تجربه کاربری بومی، منوی پایین صفحه. (در دست ساخت)</p>
+        <span class="absolute top-4 left-4 text-[10px] font-bold uppercase tracking-wider bg-gray-200 text-gray-500 px-2 py-1 rounded">Soon</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

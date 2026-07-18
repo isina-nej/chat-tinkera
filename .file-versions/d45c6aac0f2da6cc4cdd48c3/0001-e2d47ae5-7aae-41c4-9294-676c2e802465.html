@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داشبورد تحلیل متراکم SaaS توسعه‌دهنده‌محور</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: oklch(0.145 0.008 250);
+      --surface: oklch(0.18 0.014 250);
+      --surface-2: oklch(0.205 0.018 250);
+      --surface-3: oklch(0.23 0.02 250);
+      --fg: oklch(0.97 0.008 250);
+      --muted: oklch(0.57 0.021 250);
+      --quiet: oklch(0.46 0.018 250);
+      --border: oklch(0.25 0.018 250);
+      --accent: oklch(0.67 0.13 235);
+      --accent-soft: color-mix(in oklch, var(--accent), transparent 86%);
+      --success: oklch(0.74 0.13 160);
+      --warning: oklch(0.8 0.14 80);
+      --danger: oklch(0.66 0.16 25);
+      --radius: 12px;
+      --radius-sm: 10px;
+      --shadow: 0 16px 40px rgba(0,0,0,.22);
+      --grid-gap: 16px;
+      --font-display: Vazirmatn, ui-sans-serif, system-ui, sans-serif;
+      --font-body: Vazirmatn, ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --heat-1: color-mix(in oklch, var(--surface-3), white 3%);
+      --heat-2: color-mix(in oklch, var(--accent), var(--surface-2) 84%);
+      --heat-3: color-mix(in oklch, var(--accent), var(--surface-2) 72%);
+      --heat-4: color-mix(in oklch, var(--accent), var(--surface-2) 58%);
+      --heat-5: color-mix(in oklch, var(--accent), var(--surface-2) 44%);
+      --heat-6: color-mix(in oklch, var(--accent), var(--surface-2) 28%);
+      --heat-7: color-mix(in oklch, var(--accent), white 12%);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--fg); }
+    body {
+      font: 15px/1.55 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid color-mix(in oklch, var(--accent), transparent 38%);
+      outline-offset: 2px;
+      border-radius: 10px;
+    }
+
+    .mono,
+    .num,
+    code,
+    .chip,
+    .table td[data-kind="tech"],
+    .table td[data-kind="metric"] {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: bidi-override;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num { letter-spacing: -0.015em; }
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto;
+      gap: 20px;
+      align-items: start;
+      padding: 6px 0 20px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 8px color-mix(in oklch, var(--accent), transparent 92%);
+      flex: 0 0 auto;
+    }
+
+    .eyebrow,
+    .chip,
+    .tag,
+    .mini-label,
+    .legend-label {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--quiet);
+    }
+
+    h1 {
+      margin: 0;
+      font: 600 clamp(28px, 3.4vw, 38px)/1.08 var(--font-display);
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .toolbar {
+      display: grid;
+      justify-items: end;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .segmented,
+    .range-switch,
+    .action-group,
+    .stat-chips {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .range-switch,
+    .segmented,
+    .toolbar-note,
+    .panel,
+    .kpi-ribbon {
+      background: linear-gradient(180deg, color-mix(in oklch, var(--surface-2), white 1%), var(--surface));
+      border: 1px solid var(--border);
+    }
+
+    .range-switch,
+    .segmented,
+    .toolbar-note {
+      border-radius: 999px;
+      padding: 5px;
+    }
+
+    .toggle-btn,
+    .seg-btn,
+    .ghost-btn,
+    .primary-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+    }
+
+    .toggle-btn,
+    .seg-btn,
+    .ghost-btn {
+      color: var(--muted);
+    }
+
+    .toggle-btn.active,
+    .seg-btn.active {
+      color: var(--fg);
+      background: var(--surface-3);
+      box-shadow: inset 0 0 0 1px color-mix(in oklch, white, transparent 92%);
+    }
+
+    .seg-btn.active {
+      color: var(--accent);
+      background: color-mix(in oklch, var(--accent), transparent 90%);
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+    }
+
+    .ghost-btn:hover,
+    .toggle-btn:hover,
+    .seg-btn:hover {
+      color: var(--fg);
+      background: color-mix(in oklch, var(--surface-3), white 3%);
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #06131b;
+      box-shadow: 0 10px 24px color-mix(in oklch, var(--accent), transparent 84%);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      background: color-mix(in oklch, var(--accent), white 10%);
+    }
+
+    .toolbar-note {
+      color: var(--muted);
+      padding-inline: 14px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar-note strong {
+      color: var(--fg);
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--success), transparent 75%);
+      animation: pulse 1.8s ease infinite;
+      flex: 0 0 auto;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--success), transparent 76%); }
+      70% { box-shadow: 0 0 0 10px color-mix(in oklch, var(--success), transparent 100%); }
+      100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--success), transparent 100%); }
+    }
+
+    .kpi-ribbon {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      position: relative;
+      padding: 18px 18px 16px;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-inline-start: 1px solid var(--border);
+    }
+
+    .kpi-card:first-child {
+      border-inline-start: 0;
+    }
+
+    .kpi-head,
+    .panel-head,
+    .feed-meta,
+    .legend,
+    .mini-metrics,
+    .region-list li,
+    .small-grid,
+    .event-meta,
+    .rank-cell,
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-head {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .kpi-value {
+      font: 600 clamp(24px, 2vw, 30px)/1.08 var(--font-display);
+      letter-spacing: -0.03em;
+    }
+
+    .kpi-value.compact {
+      font-size: clamp(18px, 1.45vw, 22px);
+    }
+
+    .kpi-stack {
+      display: grid;
+      gap: 4px;
+      font-size: 15px;
+      color: var(--fg);
+    }
+
+    .kpi-stack span {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .kpi-stack small,
+    .subnote,
+    .panel-copy,
+    .axis-note,
+    .helper,
+    .event-detail,
+    .table-note,
+    .footer-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .delta.positive { color: var(--success); }
+    .delta.negative { color: var(--danger); }
+    .delta.neutral { color: var(--muted); }
+
+    .sparkline {
+      width: 72px;
+      height: 22px;
+      margin-top: auto;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      gap: var(--grid-gap);
+      grid-template-columns: minmax(0, 1.72fr) minmax(300px, .92fr);
+      margin-bottom: 16px;
+    }
+
+    .panel {
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.02);
+    }
+
+    .panel h2 {
+      margin: 0;
+      font: 600 22px/1.16 var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .panel-head {
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .panel-copy {
+      max-width: 56ch;
+      margin-top: 6px;
+    }
+
+    .stacked-panels {
+      display: grid;
+      gap: var(--grid-gap);
+    }
+
+    .chart-shell {
+      display: grid;
+      gap: 14px;
+    }
+
+    .legend {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      color: var(--muted);
+      font-size: 12px;
+      gap: 14px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend i,
+    .mini-key i,
+    .event-type i {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+
+    .legend .tone-1,
+    .mini-key .tone-1 { background: var(--accent); }
+    .legend .tone-2,
+    .mini-key .tone-2 { background: color-mix(in oklch, var(--accent), white 18%); }
+    .legend .tone-3,
+    .mini-key .tone-3 { background: color-mix(in oklch, var(--accent), var(--surface) 45%); }
+    .legend .tone-4,
+    .mini-key .tone-4 { background: color-mix(in oklch, var(--accent), var(--surface) 65%); }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background:
+        radial-gradient(110% 110% at 100% 0%, color-mix(in oklch, var(--accent), transparent 93%), transparent 54%),
+        linear-gradient(180deg, color-mix(in oklch, var(--surface-2), white 2%), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .mini-metrics {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      padding-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mini-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface), white 3%);
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+      gap: var(--grid-gap);
+      margin-bottom: 16px;
+    }
+
+    .world-wrap {
+      display: grid;
+      gap: 14px;
+    }
+
+    .world-map {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(180deg, color-mix(in oklch, var(--surface-2), white 1%), var(--surface));
+    }
+
+    .world-map svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .region-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .region-list li {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface), white 2%);
+    }
+
+    .region-list strong,
+    .feed-title,
+    .customer-name,
+    .event-line strong {
+      font-weight: 600;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
+
+    .cohort-wrap {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cohort-grid {
+      display: grid;
+      grid-template-columns: 96px repeat(8, minmax(0, 1fr));
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .cohort-grid > div {
+      min-height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+    .cohort-label {
+      justify-items: start !important;
+      background: transparent !important;
+      border: 0 !important;
+      color: var(--muted);
+      place-items: center start !important;
+      padding-inline-start: 0 !important;
+      font-size: 12px;
+    }
+
+    .cohort-head {
+      color: var(--quiet);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .heat-1 { background: var(--heat-1); color: var(--quiet); }
+    .heat-2 { background: var(--heat-2); color: #dbe7f3; }
+    .heat-3 { background: var(--heat-3); color: #e7f0fa; }
+    .heat-4 { background: var(--heat-4); color: white; }
+    .heat-5 { background: var(--heat-5); color: white; }
+    .heat-6 { background: var(--heat-6); color: #06131b; font-weight: 600; }
+    .heat-7 { background: var(--heat-7); color: #06131b; font-weight: 700; }
+
+    .cohort-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .cohort-meta span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface), white 2%);
+    }
+
+    .feed-wrap {
+      display: grid;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .feed-rail {
+      display: grid;
+      gap: 10px;
+    }
+
+    .feed-item {
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface), white 2%);
+      display: grid;
+      gap: 8px;
+    }
+
+    .event-line {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .event-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .event-dot.good { background: var(--success); }
+    .event-dot.warn { background: var(--warning); }
+    .event-dot.bad { background: var(--danger); }
+    .event-dot.info { background: var(--accent); }
+
+    .event-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .event-pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: color-mix(in oklch, var(--surface-2), white 2%);
+    }
+
+    .event-value {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .event-value.good { color: var(--success); }
+    .event-value.warn { color: var(--warning); }
+    .event-value.bad { color: var(--danger); }
+    .event-value.info { color: var(--accent); }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .small-stat {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface), white 2%);
+      display: grid;
+      gap: 5px;
+    }
+
+    .small-stat strong {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .table-panel {
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: color-mix(in oklch, var(--surface), white 2%);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    thead th {
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface-2), white 2%);
+    }
+
+    tbody td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: color-mix(in oklch, var(--surface-2), white 2%);
+    }
+
+    .rank-cell {
+      justify-content: flex-start;
+    }
+
+    .rank-badge {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      color: var(--fg);
+      background: color-mix(in oklch, var(--surface-3), white 1%);
+      font: 600 12px/1 var(--font-mono);
+      direction: ltr;
+    }
+
+    .customer-meta {
+      display: grid;
+      gap: 2px;
+    }
+
+    .sub-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      width: fit-content;
+      background: color-mix(in oklch, var(--surface), white 2%);
+    }
+
+    .status-good,
+    .status-warn,
+    .status-bad {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-good { color: var(--success); }
+    .status-warn { color: var(--warning); }
+    .status-bad { color: var(--danger); }
+
+    .spark-table {
+      width: 92px;
+      height: 24px;
+      display: block;
+    }
+
+    .footer-bar {
+      margin-top: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-bar .footer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .utility-link {
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: color-mix(in oklch, var(--surface), white 2%);
+    }
+
+    .utility-link:hover {
+      background: color-mix(in oklch, var(--surface-3), white 2%);
+    }
+
+    @media (max-width: 1280px) {
+      .kpi-ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .kpi-card:nth-child(4) { border-inline-start: 0; }
+    }
+
+    @media (max-width: 1024px) {
+      .app-shell { padding: 16px; }
+      .topbar,
+      .dashboard-grid,
+      .insight-grid { grid-template-columns: 1fr; }
+      .toolbar { justify-items: start; }
+      .toolbar-row { justify-content: flex-start; }
+      .kpi-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-card:nth-child(odd) { border-inline-start: 0; }
+      .stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      h1 { max-width: 22ch; }
+    }
+
+    @media (max-width: 700px) {
+      body { font-size: 14px; }
+      .app-shell { padding: 12px; }
+      .topbar { padding-bottom: 14px; }
+      h1 { font-size: 30px; line-height: 1.12; }
+      .subtitle { font-size: 13px; }
+      .toolbar-row { width: 100%; }
+      .toolbar-row > * { width: 100%; }
+      .range-switch,
+      .segmented,
+      .toolbar-note,
+      .action-group { width: 100%; }
+      .range-switch,
+      .segmented,
+      .action-group { justify-content: space-between; }
+      .toggle-btn,
+      .seg-btn,
+      .ghost-btn,
+      .primary-btn { flex: 1 1 0; }
+      .kpi-ribbon { grid-template-columns: 1fr; }
+      .kpi-card { border-inline-start: 0; border-top: 1px solid var(--border); min-height: 154px; }
+      .kpi-card:first-child { border-top: 0; }
+      .panel { padding: 14px; }
+      .panel h2 { font-size: 19px; }
+      .cohort-grid { grid-template-columns: 78px repeat(8, minmax(0, 1fr)); gap: 4px; }
+      .cohort-grid > div { min-height: 32px; font-size: 11px; }
+      .stats-strip { grid-template-columns: 1fr; }
+      table, thead, tbody, tr, td, th { display: block; }
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .table-wrap { padding: 0; }
+      tbody { display: grid; gap: 10px; padding: 10px; }
+      tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: color-mix(in oklch, var(--surface-2), white 1%);
+        overflow: hidden;
+      }
+      tbody td {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 12px;
+        border-bottom: 1px solid color-mix(in oklch, var(--border), transparent 40%);
+      }
+      tbody td:last-child { border-bottom: 0; }
+      tbody td::before {
+        content: attr(data-label);
+        color: var(--quiet);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .rank-cell { justify-content: flex-start; }
+      .event-line { grid-template-columns: auto 1fr; }
+      .event-value { grid-column: 2; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Event Feed Styles */
+    .event-feed-section {
+      margin-top: 32px;
+      margin-bottom: 32px;
+    }
+
+    .event-feed-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      height: 340px;
+      overflow-y: auto;
+      container-type: inline-size;
+    }
+
+    .event-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .event-item {
+      display: flex;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      animation: slideIn 0.3s ease-out forwards;
+    }
+
+    .event-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .event-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      margin-top: 6px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .event-item::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      bottom: -16px;
+      left: 3px;
+      width: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    
+    .event-item:last-child::before {
+      display: none;
+    }
+
+    .type-critical .event-indicator {
+      background: var(--danger);
+      box-shadow: 0 0 0 2px rgba(240, 100, 100, 0.2);
+    }
+
+    .type-warning .event-indicator {
+      background: var(--warning);
+    }
+
+    .type-success .event-indicator {
+      background: var(--success);
+    }
+    
+    .type-info .event-indicator {
+      background: var(--accent);
+    }
+
+    .event-content {
+      flex: 1;
+      min-width: 0;
+      z-index: 1;
+    }
+
+    .event-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+    }
+
+    .event-time {
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .event-origin {
+      color: var(--quiet);
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      background: rgba(255,255,255,0.03);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .event-title {
+      font-weight: 500;
+      color: var(--fg);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .event-details {
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+    }
+
+  </style>
+</head>
+<body>
+  <main class="app-shell" data-od-id="developer-saas-analytics-dashboard">
+    <header class="topbar" data-od-id="dashboard-header">
+      <div>
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="eyebrow mono">tech-utility / rtl / dense analytics</span>
+          <span class="sub-chip">مناسب رهبران محصول، درآمد و عملیات</span>
+        </div>
+        <h1 data-od-id="dashboard-title">داشبورد تحلیل متراکم برای یک SaaS توسعه‌دهنده‌محور</h1>
+        <p class="subtitle">نوار KPI با دلتاهای هفته‌به‌هفته، دو نمودار روند، نقشهٔ حرارتی استفاده، شبکهٔ ماندگاری کوهورت، جدول برترین مشتریان و فید رویداد زنده. همهٔ اعداد در این نمونه، دادهٔ نمایشی و قابل اتصال به منبع واقعی‌اند.</p>
+      </div>
+
+      <div class="toolbar" data-od-id="dashboard-controls">
+        <div class="toolbar-row">
+          <div class="range-switch" role="tablist" aria-label="بازهٔ زمانی">
+            <button class="toggle-btn" type="button" data-range="7d">7D</button>
+            <button class="toggle-btn" type="button" data-range="4w">4W</button>
+            <button class="toggle-btn active" type="button" data-range="8w" aria-selected="true">8W</button>
+            <button class="toggle-btn" type="button" data-range="qtd">QTD</button>
+          </div>
+          <div class="action-group">
+            <button class="ghost-btn" type="button">خروجی CSV</button>
+            <button class="primary-btn" type="button">بررسی مشتری‌ها</button>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <div class="segmented" role="tablist" aria-label="نمایش MRR">
+            <button class="seg-btn active" type="button" data-mrr="mixed" aria-selected="true">ترکیبی</button>
+            <button class="seg-btn" type="button" data-mrr="regional">منطقه‌ای</button>
+            <button class="seg-btn" type="button" data-mrr="normalized">نرمال‌سازی‌شده</button>
+          </div>
+          <div class="toolbar-note">
+            <span class="live-dot" aria-hidden="true"></span>
+            <strong>فید زنده</strong>
+            <span id="sync-time">همگام‌سازی ۱۴:۳۲</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpi-ribbon" aria-label="شاخص‌های کلیدی" data-od-id="kpi-ribbon">
+      <article class="kpi-card" data-od-id="kpi-mrr">
+        <div class="kpi-head">
+          <span>MRR ترکیبی</span>
+          <span class="chip">sample</span>
+        </div>
+        <div class="kpi-stack mono compact">
+          <span><strong>USD 482K</strong><small>AMER</small></span>
+          <span><strong>EUR 71K</strong><small>EMEA</small></span>
+          <span><strong>IRR 1.6B</strong><small>MENA</small></span>
+        </div>
+        <div class="delta positive"><span>+6.4%</span><span>WoW</span></div>
+        <svg class="sparkline" viewBox="0 0 72 22" aria-hidden="true"><path d="M2 18C8 17 10 13 16 13s8 3 14 1 8-8 14-7 8 4 12 2 8-7 12-9" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M2 20H70" stroke="var(--border)" stroke-width="1"/></svg>
+      </article>
+
+      <article class="kpi-card" data-od-id="kpi-workspaces">
+        <div class="kpi-head">
+          <span>فضاهای کاری فعال</span>
+          <span class="chip mono">18,420</span>
+        </div>
+        <div class="kpi-value num">18,420</div>
+        <div class="delta positive"><span>+3.1%</span><span>WoW</span></div>
+        <svg class="sparkline" viewBox="0 0 72 22" aria-hidden="true"><path d="M2 17C9 17 12 15 18 15s8 1 14 0 9-5 14-5 7 4 12 2 7-7 12-7" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M2 20H70" stroke="var(--border)" stroke-width="1"/></svg>
+      </article>
+
+      <article class="kpi-card" data-od-id="kpi-nrr">
+        <div class="kpi-head">
+          <span>NRR</span>
+          <span class="chip mono">112.8%</span>
+        </div>
+        <div class="kpi-value num">112.8%</div>
+        <div class="delta positive"><span>+1.9pt</span><span>هفته‌به‌هفته</span></div>
+        <svg class="sparkline" viewBox="0 0 72 22" aria-hidden="true"><path d="M2 16C8 16 11 16 16 15s8-1 14-2 9-4 14-4 7 2 12 2 8-3 12-5" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round"/><path d="M2 20H70" stroke="var(--border)" stroke-width="1"/></svg>
+      </article>
+
+      <article class="kpi-card" data-od-id="kpi-expansion">
+        <div class="kpi-head">
+          <span>Expansion MRR</span>
+          <span class="chip mono">USD 78.4K</span>
+        </div>
+        <div class="kpi-value num">78.4K</div>
+        <div class="delta positive"><span>+11.7%</span><span>WoW</span></div>
+        <svg class="sparkline" viewBox="0 0 72 22" aria-hidden="true"><path d="M2 19C8 19 10 18 16 17s8 0 14-1 8-6 14-7 7 1 12 0 8-7 12-8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M2 20H70" stroke="var(--border)" stroke-width="1"/></svg>
+      </article>
+
+      <article class="kpi-card" data-od-id="kpi-churn">
+        <div class="kpi-head">
+          <span>Churned MRR</span>
+          <span class="chip mono">USD 21.9K</span>
+        </div>
+        <div class="kpi-value num">21.9K</div>
+        <div class="delta negative"><span>+2.4%</span><span>ریسک churn</span></div>
+        <svg class="sparkline" viewBox="0 0 72 22" aria-hidden="true"><path d="M2 10C8 10 11 10 16 11s8 2 14 2 8 1 14 3 8 2 12 1 8-1 12-1" fill="none" stroke="var(--danger)" stroke-width="2" stroke-linecap="round"/><path d="M2 20H70" stroke="var(--border)" stroke-width="1"/></svg>
+      </article>
+
+      <article class="kpi-card" data-od-id="kpi-events">
+        <div class="kpi-head">
+          <span>رویدادهای زنده / دقیقه</span>
+          <span class="chip mono">128</span>
+        </div>
+        <div class="kpi-value num">128</div>
+        <div class="delta neutral"><span>۱۲ مورد</span><span>با اولویت بالا</span></div>
+        <svg class="sparkline" viewBox="0 0 72 22" aria-hidden="true"><path d="M2 18 12 18 18 6 24 18 34 18 40 11 46 14 52 8 58 10 64 6 70 7" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 20H70" stroke="var(--border)" stroke-width="1"/></svg>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="stacked-panels">
+        <section class="panel chart-shell" data-od-id="mrr-chart-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Revenue</div>
+              <h2>MRR هشت‌هفته‌ای</h2>
+              <p class="panel-copy" id="mrr-note">روند برای مقایسه نرمال شده است؛ کارت بالایی واحدهای منطقه‌ای را حفظ می‌کند تا تیم درآمد بتواند هم نرخ رشد و هم واحدهای محلی را هم‌زمان ببیند.</p>
+            </div>
+            <div class="stat-chips">
+              <span class="sub-chip">دادهٔ نمایشی</span>
+              <span class="sub-chip mono">gross + net</span>
+            </div>
+          </div>
+          <div class="legend" aria-label="راهنمای نمودار MRR">
+            <span><i class="tone-1"></i>شاخص MRR معادل</span>
+            <span><i class="tone-2"></i>میانگین ۴ هفته</span>
+            <span><i class="tone-3"></i>نقطه‌های بازبینی pipeline</span>
+          </div>
+          <svg class="chart-svg" viewBox="0 0 760 236" role="img" aria-label="نمودار روند MRR طی هشت هفته">
+            <defs>
+              <linearGradient id="mrrFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <g stroke="var(--border)" stroke-width="1">
+              <line x1="52" y1="28" x2="720" y2="28"/>
+              <line x1="52" y1="76" x2="720" y2="76"/>
+              <line x1="52" y1="124" x2="720" y2="124"/>
+              <line x1="52" y1="172" x2="720" y2="172"/>
+              <line x1="52" y1="212" x2="720" y2="212"/>
+            </g>
+            <g fill="var(--quiet)" font-family="var(--font-mono)" font-size="11">
+              <text x="12" y="32">620k</text>
+              <text x="12" y="80">540k</text>
+              <text x="12" y="128">460k</text>
+              <text x="12" y="176">380k</text>
+              <text x="20" y="216">0</text>
+            </g>
+            <path d="M52 212 L52 168 C104 162 128 136 176 132 S258 98 304 108 S390 66 436 74 S520 40 566 46 S648 18 720 28 L720 212 Z" fill="url(#mrrFill)"/>
+            <path d="M52 160 C104 156 128 148 176 146 S258 134 304 136 S390 114 436 112 S520 92 566 90 S648 74 720 72" fill="none" stroke="color-mix(in oklch, var(--accent), white 18%)" stroke-width="2" stroke-dasharray="5 6" opacity="0.8"/>
+            <path d="M52 168 C104 162 128 136 176 132 S258 98 304 108 S390 66 436 74 S520 40 566 46 S648 18 720 28" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="var(--accent)">
+              <circle cx="176" cy="132" r="4.5"/>
+              <circle cx="436" cy="74" r="4.5"/>
+              <circle cx="720" cy="28" r="5.5"/>
+            </g>
+            <g fill="var(--quiet)" font-family="var(--font-mono)" font-size="11">
+              <text x="58" y="230">W1</text>
+              <text x="152" y="230">W2</text>
+              <text x="246" y="230">W3</text>
+              <text x="340" y="230">W4</text>
+              <text x="434" y="230">W5</text>
+              <text x="528" y="230">W6</text>
+              <text x="622" y="230">W7</text>
+              <text x="706" y="230">W8</text>
+            </g>
+          </svg>
+          <div class="mini-metrics">
+            <span class="mini-key"><i class="tone-1"></i><span class="mono">AMER 48%</span></span>
+            <span class="mini-key"><i class="tone-2"></i><span class="mono">EMEA 24%</span></span>
+            <span class="mini-key"><i class="tone-3"></i><span class="mono">MENA 18%</span></span>
+            <span class="mini-key"><i class="tone-4"></i><span class="mono">APAC 10%</span></span>
+          </div>
+        </section>
+
+        <section class="panel chart-shell" data-od-id="workspace-chart-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Activation</div>
+              <h2>فضاهای کاری فعال</h2>
+              <p class="panel-copy">شیب رشد ملایم است اما در Enterprise سرعت بیشتری دیده می‌شود. این نما برای تشخیص هم‌زمان activation، expansion و اشباع در کانال‌های مختلف طراحی شده است.</p>
+            </div>
+            <div class="stat-chips">
+              <span class="sub-chip mono">enterprise 42%</span>
+              <span class="sub-chip mono">self-serve 58%</span>
+            </div>
+          </div>
+          <div class="legend" aria-label="راهنمای نمودار فضاهای کاری">
+            <span><i class="tone-1"></i>کل فضاهای کاری فعال</span>
+            <span><i class="tone-3"></i>میانگین متحرک</span>
+          </div>
+          <svg class="chart-svg" viewBox="0 0 760 236" role="img" aria-label="نمودار روند فضاهای کاری فعال طی هشت هفته">
+            <defs>
+              <linearGradient id="workspaceFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            <g stroke="var(--border)" stroke-width="1">
+              <line x1="52" y1="28" x2="720" y2="28"/>
+              <line x1="52" y1="76" x2="720" y2="76"/>
+              <line x1="52" y1="124" x2="720" y2="124"/>
+              <line x1="52" y1="172" x2="720" y2="172"/>
+              <line x1="52" y1="212" x2="720" y2="212"/>
+            </g>
+            <g fill="var(--quiet)" font-family="var(--font-mono)" font-size="11">
+              <text x="12" y="32">20k</text>
+              <text x="12" y="80">18k</text>
+              <text x="12" y="128">16k</text>
+              <text x="12" y="176">14k</text>
+              <text x="20" y="216">0</text>
+            </g>
+            <path d="M52 212 L52 170 C96 166 132 162 176 154 S260 130 304 126 S392 106 436 98 S524 76 566 70 S652 54 720 48 L720 212 Z" fill="url(#workspaceFill)"/>
+            <path d="M52 176 C96 172 132 168 176 164 S260 152 304 146 S392 132 436 126 S524 108 566 102 S652 88 720 84" fill="none" stroke="color-mix(in oklch, var(--accent), var(--surface) 50%)" stroke-width="2" stroke-dasharray="4 6"/>
+            <path d="M52 170 C96 166 132 162 176 154 S260 130 304 126 S392 106 436 98 S524 76 566 70 S652 54 720 48" fill="none" stroke="color-mix(in oklch, var(--accent), white 8%)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="color-mix(in oklch, var(--accent), white 8%)">
+              <circle cx="304" cy="126" r="4.5"/>
+              <circle cx="566" cy="70" r="4.5"/>
+              <circle cx="720" cy="48" r="5.5"/>
+            </g>
+            <g fill="var(--quiet)" font-family="var(--font-mono)" font-size="11">
+              <text x="58" y="230">W1</text>
+              <text x="152" y="230">W2</text>
+              <text x="246" y="230">W3</text>
+              <text x="340" y="230">W4</text>
+              <text x="434" y="230">W5</text>
+              <text x="528" y="230">W6</text>
+              <text x="622" y="230">W7</text>
+              <text x="706" y="230">W8</text>
+            </g>
+          </svg>
+          <div class="mini-metrics">
+            <span class="mini-key"><i class="tone-1"></i><span class="mono">new 1,142</span></span>
+            <span class="mini-key"><i class="tone-2"></i><span class="mono">reactivated 216</span></span>
+            <span class="mini-key"><i class="tone-3"></i><span class="mono">paused 88</span></span>
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel feed-wrap" data-od-id="realtime-event-feed">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Realtime</div>
+            <h2>فید رویداد بلادرنگ</h2>
+            <p class="panel-copy">رویدادها برای تیم Revenue Ops اولویت‌بندی شده‌اند؛ افزایش MRR، ریسک churn، جهش مصرف و خطاهای پرداخت در یک ستون فشرده کنار هم می‌آیند.</p>
+          </div>
+          <span class="sub-chip"><span class="live-dot" aria-hidden="true"></span>live</span>
+        </div>
+
+        <div class="feed-rail">
+          <article class="feed-item">
+            <div class="event-line">
+              <span class="event-dot good"></span>
+              <strong>SkyHost</strong>
+              <span class="event-value good mono">+USD 4.2K</span>
+            </div>
+            <div class="event-type"><i class="tone-1"></i>ارتقای پلن تیم · EMEA · ۱۴ فضای کاری تازه</div>
+            <div class="event-detail">۱۴:۲۸:۰۴ · p95 = <span class="mono">412ms</span> · کانال Partner-led</div>
+          </article>
+
+          <article class="feed-item">
+            <div class="event-line">
+              <span class="event-dot warn"></span>
+              <strong>CoreCLI</strong>
+              <span class="event-value warn mono">MRR at risk</span>
+            </div>
+            <div class="event-type"><i class="tone-3"></i>افت usage در workspaceهای staging · AMER</div>
+            <div class="event-detail">۱۴:۲۵:۱۹ · افت <span class="mono">18%</span> در ۷ روز · ۳ کلید کم‌مصرف</div>
+          </article>
+
+          <article class="feed-item">
+            <div class="event-line">
+              <span class="event-dot info"></span>
+              <strong>ByteForge</strong>
+              <span class="event-value info mono">+128 req/min</span>
+            </div>
+            <div class="event-type"><i class="tone-2"></i>جهش مصرف API پس از rollout نسخهٔ جدید · APAC</div>
+            <div class="event-detail">۱۴:۲۳:۴۱ · مدل غالب <span class="mono">gpt-4.1</span> · خطا <span class="mono">0.2%</span></div>
+          </article>
+
+          <article class="feed-item">
+            <div class="event-line">
+              <span class="event-dot bad"></span>
+              <strong>GridNote</strong>
+              <span class="event-value bad mono">payment failed</span>
+            </div>
+            <div class="event-type"><i class="tone-4"></i>کارت ناموفق برای تمدید سالانه · MENA</div>
+            <div class="event-detail">۱۴:۲۱:۰۷ · موجودی رزرو کم · ticket draft آماده شده</div>
+          </article>
+
+          <article class="feed-item">
+            <div class="event-line">
+              <span class="event-dot good"></span>
+              <strong>PatchLoop</strong>
+              <span class="event-value good mono">NRR +3.1pt</span>
+            </div>
+            <div class="event-type"><i class="tone-1"></i>افزایش seat و مصرف پایدار در enterprise · AMER</div>
+            <div class="event-detail">۱۴:۱۸:۳۶ · ۲ workspace جدید · latency steady</div>
+          </article>
+        </div>
+
+        <div class="stats-strip" aria-label="آمار سریع فید زنده">
+          <div class="small-stat">
+            <span class="mini-label">ingestion lag</span>
+            <strong class="mono">23s</strong>
+            <span class="helper">داخل SLA</span>
+          </div>
+          <div class="small-stat">
+            <span class="mini-label">high priority</span>
+            <strong class="mono">12</strong>
+            <span class="helper">۷ هشدار، ۵ فرصت</span>
+          </div>
+          <div class="small-stat">
+            <span class="mini-label">webhook backlog</span>
+            <strong class="mono">0</strong>
+            <span class="helper">همگام</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="insight-grid">
+      <section class="panel cohort-wrap" data-od-id="cohort-retention-grid">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Retention</div>
+            <h2>شبکهٔ ماندگاری کوهورت</h2>
+            <p class="panel-copy">کوهورت‌ها بر اساس ماه فعال‌سازی نخستین workspace گروه‌بندی شده‌اند. رنگ تیره‌تر، نگه‌داری بهتر را نشان می‌دهد. سلول‌ها برای عرض موبایل فشرده شده‌اند تا اسکرول افقی لازم نباشد.</p>
+          </div>
+          <span class="sub-chip mono">week 0 → 7</span>
+        </div>
+
+        <div class="cohort-grid" role="img" aria-label="جدول ماندگاری کوهورت با درصد بازگشت در هشت هفته">
+          <div class="cohort-label cohort-head">Cohort</div>
+          <div class="cohort-head">0</div>
+          <div class="cohort-head">1</div>
+          <div class="cohort-head">2</div>
+          <div class="cohort-head">3</div>
+          <div class="cohort-head">4</div>
+          <div class="cohort-head">5</div>
+          <div class="cohort-head">6</div>
+          <div class="cohort-head">7</div>
+
+          <div class="cohort-label">بهمن</div>
+          <div class="heat-7 mono">100%</div><div class="heat-6 mono">88%</div><div class="heat-5 mono">76%</div><div class="heat-4 mono">71%</div><div class="heat-4 mono">64%</div><div class="heat-3 mono">60%</div><div class="heat-3 mono">57%</div><div class="heat-2 mono">53%</div>
+
+          <div class="cohort-label">اسفند</div>
+          <div class="heat-7 mono">100%</div><div class="heat-6 mono">90%</div><div class="heat-5 mono">80%</div><div class="heat-5 mono">73%</div><div class="heat-4 mono">68%</div><div class="heat-4 mono">62%</div><div class="heat-3 mono">58%</div><div class="heat-2 mono">55%</div>
+
+          <div class="cohort-label">فروردین</div>
+          <div class="heat-7 mono">100%</div><div class="heat-6 mono">92%</div><div class="heat-6 mono">83%</div><div class="heat-5 mono">77%</div><div class="heat-5 mono">69%</div><div class="heat-4 mono">65%</div><div class="heat-4 mono">61%</div><div class="heat-3 mono">58%</div>
+
+          <div class="cohort-label">اردیبهشت</div>
+          <div class="heat-7 mono">100%</div><div class="heat-7 mono">94%</div><div class="heat-6 mono">86%</div><div class="heat-6 mono">80%</div><div class="heat-5 mono">74%</div><div class="heat-5 mono">69%</div><div class="heat-4 mono">64%</div><div class="heat-4 mono">61%</div>
+
+          <div class="cohort-label">خرداد</div>
+          <div class="heat-7 mono">100%</div><div class="heat-6 mono">89%</div><div class="heat-5 mono">78%</div><div class="heat-4 mono">72%</div><div class="heat-4 mono">66%</div><div class="heat-3 mono">61%</div><div class="heat-2 mono">56%</div><div class="heat-2 mono">52%</div>
+
+          <div class="cohort-label">تیر</div>
+          <div class="heat-7 mono">100%</div><div class="heat-6 mono">91%</div><div class="heat-5 mono">79%</div><div class="heat-4 mono">74%</div><div class="heat-4 mono">67%</div><div class="heat-3 mono">62%</div><div class="heat-2 mono">—</div><div class="heat-1 mono">—</div>
+        </div>
+
+        <div class="cohort-meta">
+          <span>میانگین هفتهٔ ۴: <strong class="mono">68%</strong></span>
+          <span>بهترین کوهورت: <strong>اردیبهشت</strong></span>
+          <span>ضعیف‌ترین افت: <strong class="mono">-6pt</strong> در خرداد</span>
+        </div>
+      </section>
+
+      <section class="panel world-wrap" data-od-id="global-usage-heatmap">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Geography</div>
+            <h2>نقشهٔ حرارتی جهانی استفاده</h2>
+            <p class="panel-copy">نمای tile-based برای چگالی ترافیک در سطح ناحیه طراحی شده است؛ برای مقایسهٔ سریع منطقه‌ها مفید است و نیاز به نقشهٔ سیاسی دقیق ندارد.</p>
+          </div>
+          <span class="sub-chip mono">UTC 13:30–15:00 peak</span>
+        </div>
+
+        <div class="world-map" role="img" aria-label="نقشه حرارتی جهانی استفاده بر اساس شدت مصرف در مناطق مختلف">
+          <svg viewBox="0 0 540 250">
+            <g fill="none" stroke="var(--border)" stroke-width="1">
+              <rect x="0.5" y="0.5" width="539" height="249" rx="14"/>
+            </g>
+            <g fill="var(--quiet)" font-family="var(--font-mono)" font-size="10">
+              <text x="30" y="24">LOW</text>
+              <text x="468" y="24">HIGH</text>
+            </g>
+            <g>
+              <rect x="44" y="58" width="18" height="18" rx="4" fill="var(--heat-3)"/>
+              <rect x="64" y="48" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="84" y="42" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="104" y="52" width="18" height="18" rx="4" fill="var(--heat-6)"/>
+              <rect x="124" y="62" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="82" y="64" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="102" y="72" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="122" y="82" width="18" height="18" rx="4" fill="var(--heat-3)"/>
+
+              <rect x="138" y="110" width="18" height="18" rx="4" fill="var(--heat-3)"/>
+              <rect x="148" y="130" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="158" y="150" width="18" height="18" rx="4" fill="var(--heat-3)"/>
+              <rect x="166" y="170" width="18" height="18" rx="4" fill="var(--heat-2)"/>
+
+              <rect x="230" y="54" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="250" y="48" width="18" height="18" rx="4" fill="var(--heat-6)"/>
+              <rect x="270" y="54" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="242" y="74" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="262" y="74" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+
+              <rect x="250" y="102" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="264" y="122" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="276" y="142" width="18" height="18" rx="4" fill="var(--heat-3)"/>
+              <rect x="288" y="162" width="18" height="18" rx="4" fill="var(--heat-2)"/>
+
+              <rect x="306" y="96" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="326" y="96" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="346" y="90" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+
+              <rect x="340" y="58" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="360" y="52" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="380" y="50" width="18" height="18" rx="4" fill="var(--heat-6)"/>
+              <rect x="400" y="58" width="18" height="18" rx="4" fill="var(--heat-6)"/>
+              <rect x="420" y="66" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="440" y="74" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+
+              <rect x="348" y="80" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="368" y="84" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="388" y="88" width="18" height="18" rx="4" fill="var(--heat-6)"/>
+              <rect x="408" y="94" width="18" height="18" rx="4" fill="var(--heat-7)"/>
+              <rect x="428" y="102" width="18" height="18" rx="4" fill="var(--heat-6)"/>
+              <rect x="448" y="112" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+
+              <rect x="430" y="168" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+              <rect x="450" y="178" width="18" height="18" rx="4" fill="var(--heat-5)"/>
+              <rect x="470" y="184" width="18" height="18" rx="4" fill="var(--heat-4)"/>
+            </g>
+            <g fill="var(--muted)" font-family="var(--font-display)" font-size="11">
+              <text x="82" y="108">North America</text>
+              <text x="130" y="202">LATAM</text>
+              <text x="232" y="96">Europe</text>
+              <text x="252" y="194">Africa</text>
+              <text x="304" y="126">MENA</text>
+              <text x="384" y="136">APAC</text>
+              <text x="432" y="212">ANZ</text>
+            </g>
+          </svg>
+        </div>
+
+        <ul class="region-list">
+          <li><span>North America</span><strong class="mono">38%</strong></li>
+          <li><span>EMEA</span><strong class="mono">24%</strong></li>
+          <li><span>MENA</span><strong class="mono">18%</strong></li>
+          <li><span>APAC</span><strong class="mono">16%</strong></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="panel table-panel" data-od-id="top-customers-leaderboard">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">Accounts</div>
+          <h2>جدول رهبری برترین مشتریان</h2>
+          <p class="panel-copy">رتبه‌بندی بر اساس ترکیب MRR، expansion velocity و سلامت استفاده. مقادیر مالی در واحد غالب هر ناحیه نمایش داده می‌شوند تا تیم درآمد مجبور به ترجمهٔ ذهنی مداوم نباشد.</p>
+        </div>
+        <span class="sub-chip">sample leaderboard</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:72px">رتبه</th>
+              <th style="width:240px">مشتری</th>
+              <th style="width:120px">سگمنت</th>
+              <th style="width:110px">ناحیه</th>
+              <th style="width:140px">MRR فعلی</th>
+              <th style="width:120px">۷ روز</th>
+              <th style="width:120px">Workspace</th>
+              <th style="width:110px">NRR</th>
+              <th>آخرین رویداد</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="رتبه"><div class="rank-cell"><span class="rank-badge">01</span></div></td>
+              <td data-label="مشتری">
+                <div class="customer-meta">
+                  <strong class="customer-name">Nivadoc</strong>
+                  <span class="sub-chip">Enterprise · 212 seats</span>
+                </div>
+              </td>
+              <td data-label="سگمنت">Revenue-led</td>
+              <td data-label="ناحیه">EMEA</td>
+              <td data-label="MRR فعلی" data-kind="metric" class="mono">EUR 84K</td>
+              <td data-label="۷ روز">
+                <svg class="spark-table" viewBox="0 0 92 24" aria-hidden="true"><path d="M2 20C10 18 14 15 22 14s10 2 18 0 10-7 18-7 10 3 16 2 10-5 14-7" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>
+              </td>
+              <td data-label="Workspace" data-kind="metric" class="mono">212</td>
+              <td data-label="NRR" data-kind="metric" class="mono">128%</td>
+              <td data-label="آخرین رویداد"><span class="status-good">ارتقای تیم مالی</span></td>
+            </tr>
+
+            <tr>
+              <td data-label="رتبه"><div class="rank-cell"><span class="rank-badge">02</span></div></td>
+              <td data-label="مشتری">
+                <div class="customer-meta">
+                  <strong class="customer-name">PatchLoop</strong>
+                  <span class="sub-chip">Platform · 166 seats</span>
+                </div>
+              </td>
+              <td data-label="سگمنت">Product-led</td>
+              <td data-label="ناحیه">AMER</td>
+              <td data-label="MRR فعلی" data-kind="metric" class="mono">USD 79K</td>
+              <td data-label="۷ روز">
+                <svg class="spark-table" viewBox="0 0 92 24" aria-hidden="true"><path d="M2 19C10 18 14 18 22 16s12-4 18-5 10 2 16 1 10-5 16-5 10 2 16 1" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>
+              </td>
+              <td data-label="Workspace" data-kind="metric" class="mono">166</td>
+              <td data-label="NRR" data-kind="metric" class="mono">123%</td>
+              <td data-label="آخرین رویداد"><span class="status-good">افزایش seat در production</span></td>
+            </tr>
+
+            <tr>
+              <td data-label="رتبه"><div class="rank-cell"><span class="rank-badge">03</span></div></td>
+              <td data-label="مشتری">
+                <div class="customer-meta">
+                  <strong class="customer-name">CoreCLI</strong>
+                  <span class="sub-chip">Self-serve → Team</span>
+                </div>
+              </td>
+              <td data-label="سگمنت">Hybrid</td>
+              <td data-label="ناحیه">AMER</td>
+              <td data-label="MRR فعلی" data-kind="metric" class="mono">USD 52K</td>
+              <td data-label="۷ روز">
+                <svg class="spark-table" viewBox="0 0 92 24" aria-hidden="true"><path d="M2 8C10 8 14 10 22 11s10 1 18 4 10 3 18 2 10-2 16-2 10 3 14 3" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round"/></svg>
+              </td>
+              <td data-label="Workspace" data-kind="metric" class="mono">138</td>
+              <td data-label="NRR" data-kind="metric" class="mono">101%</td>
+              <td data-label="آخرین رویداد"><span class="status-warn">افت usage در staging</span></td>
+            </tr>
+
+            <tr>
+              <td data-label="رتبه"><div class="rank-cell"><span class="rank-badge">04</span></div></td>
+              <td data-label="مشتری">
+                <div class="customer-meta">
+                  <strong class="customer-name">ByteForge</strong>
+                  <span class="sub-chip">Growth · 124 seats</span>
+                </div>
+              </td>
+              <td data-label="سگمنت">Usage-led</td>
+              <td data-label="ناحیه">APAC</td>
+              <td data-label="MRR فعلی" data-kind="metric" class="mono">JPY 13.8M</td>
+              <td data-label="۷ روز">
+                <svg class="spark-table" viewBox="0 0 92 24" aria-hidden="true"><path d="M2 20C10 18 14 16 22 14s10-1 18-3 10-4 18-4 10 2 16 1 10-2 14-3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>
+              </td>
+              <td data-label="Workspace" data-kind="metric" class="mono">124</td>
+              <td data-label="NRR" data-kind="metric" class="mono">117%</td>
+              <td data-label="آخرین رویداد"><span class="status-good">Spike مصرف پس از rollout</span></td>
+            </tr>
+
+            <tr>
+              <td data-label="رتبه"><div class="rank-cell"><span class="rank-badge">05</span></div></td>
+              <td data-label="مشتری">
+                <div class="customer-meta">
+                  <strong class="customer-name">GridNote</strong>
+                  <span class="sub-chip">Team · 74 seats</span>
+                </div>
+              </td>
+              <td data-label="سگمنت">Ops-led</td>
+              <td data-label="ناحیه">MENA</td>
+              <td data-label="MRR فعلی" data-kind="metric" class="mono">IRR 420M</td>
+              <td data-label="۷ روز">
+                <svg class="spark-table" viewBox="0 0 92 24" aria-hidden="true"><path d="M2 10C10 10 14 9 22 11s10 4 18 5 10 0 18 1 10 2 16 2 10-1 14 0" fill="none" stroke="var(--danger)" stroke-width="2" stroke-linecap="round"/></svg>
+              </td>
+              <td data-label="Workspace" data-kind="metric" class="mono">74</td>
+              <td data-label="NRR" data-kind="metric" class="mono">94%</td>
+              <td data-label="آخرین رویداد"><span class="status-bad">تمدید ناموفق پرداخت</span></td>
+            </tr>
+
+            <tr>
+              <td data-label="رتبه"><div class="rank-cell"><span class="rank-badge">06</span></div></td>
+              <td data-label="مشتری">
+                <div class="customer-meta">
+                  <strong class="customer-name">SkyHost</strong>
+                  <span class="sub-chip">Infra · 59 seats</span>
+                </div>
+              </td>
+              <td data-label="سگمنت">Partner-led</td>
+              <td data-label="ناحیه">EMEA</td>
+              <td data-label="MRR فعلی" data-kind="metric" class="mono">EUR 41K</td>
+              <td data-label="۷ روز">
+                <svg class="spark-table" viewBox="0 0 92 24" aria-hidden="true"><path d="M2 19C10 19 14 18 22 17s10-2 18-4 10-5 18-4 10 3 16 2 10-4 14-6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>
+              </td>
+              <td data-label="Workspace" data-kind="metric" class="mono">59</td>
+              <td data-label="NRR" data-kind="metric" class="mono">119%</td>
+              <td data-label="آخرین رویداد"><span class="status-good">ارتقای پلن تیم</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-bar">
+        <span class="footer-note">اعداد مالی در این جدول نمونه‌اند؛ در نسخهٔ پیاده‌سازی باید از منبع billing یا warehouse تغذیه شوند.</span>
+        <div class="footer-actions">
+          <button class="utility-link" type="button">برش بر اساس ناحیه</button>
+          <button class="utility-link" type="button">مقایسه با هفتهٔ قبل</button>
+        </div>
+      </div>
+    </section>
+  
+    <!-- فید رویدادهای بلادرنگ -->
+    <section class="section event-feed-section" data-od-id="event-feed-section">
+      <header class="section-header">
+        <div class="title-group">
+          <h2 class="h2">رویدادهای بلادرنگ (Audit)</h2>
+          <span class="sub-chip">Live stream</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary btn-sm" type="button" aria-label="تنظیمات فید">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="event-feed-container">
+        <ul class="event-list" id="event-feed-list" aria-live="polite">
+          <!-- رویداد ۱ -->
+          <li class="event-item type-critical">
+            <div class="event-indicator"></div>
+            <div class="event-content">
+              <div class="event-meta">
+                <span class="mono event-time">الان</span>
+                <span class="event-origin mono">api-edge-fr</span>
+              </div>
+              <div class="event-title">خطای Timeout اتصال پایگاه داده (P0)</div>
+              <div class="event-details mono">Error code: 504 | Project: DeepSeek-Core</div>
+            </div>
+          </li>
+          
+          <!-- رویداد ۲ -->
+          <li class="event-item type-success">
+            <div class="event-indicator"></div>
+            <div class="event-content">
+              <div class="event-meta">
+                <span class="mono event-time">-2m</span>
+                <span class="event-origin mono">billing-worker</span>
+              </div>
+              <div class="event-title">صدور صورتحساب ماهانه موفق</div>
+              <div class="event-details mono">Customer: HyperDev | Amount: $2,450</div>
+            </div>
+          </li>
+          
+          <!-- رویداد ۳ -->
+          <li class="event-item type-info">
+            <div class="event-indicator"></div>
+            <div class="event-content">
+              <div class="event-meta">
+                <span class="mono event-time">-14m</span>
+                <span class="event-origin mono">auth-service</span>
+              </div>
+              <div class="event-title">ایجاد API Key جدید با دسترسی مدل‌های کامل</div>
+              <div class="event-details mono">User: a.rez@studio.io | TTL: 30d</div>
+            </div>
+          </li>
+          
+          <!-- رویداد ۴ -->
+          <li class="event-item type-warning">
+            <div class="event-indicator"></div>
+            <div class="event-content">
+              <div class="event-meta">
+                <span class="mono event-time">-28m</span>
+                <span class="event-origin mono">rate-limiter</span>
+              </div>
+              <div class="event-title">هشدار عبور از سقف مجاز TPM</div>
+              <div class="event-details mono">Project: Nexus-AI | Rejection count: 4,021</div>
+            </div>
+          </li>
+          
+          <!-- رویداد ۵ -->
+          <li class="event-item type-info">
+            <div class="event-indicator"></div>
+            <div class="event-content">
+              <div class="event-meta">
+                <span class="mono event-time">-1h</span>
+                <span class="event-origin mono">ci-cd</span>
+              </div>
+              <div class="event-title">استقرار موفق نسخه جدید سرویس روتینگ</div>
+              <div class="event-details mono">Commit: 7a8b9c2 | Author: System</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const rangeButtons = Array.from(document.querySelectorAll('[data-range]'));
+    const mrrButtons = Array.from(document.querySelectorAll('[data-mrr]'));
+    const mrrNote = document.getElementById('mrr-note');
+    const syncTime = document.getElementById('sync-time');
+
+    const mrrNotes = {
+      mixed: 'روند برای مقایسه نرمال شده است؛ کارت بالایی واحدهای منطقه‌ای را حفظ می‌کند تا تیم درآمد بتواند هم نرخ رشد و هم واحدهای محلی را هم‌زمان ببیند.',
+      regional: 'نمای منطقه‌ای برای بازبینی performance هر خوشه طراحی شده است؛ در نسخهٔ واقعی می‌توان خطوط جدا برای AMER، EMEA، MENA و APAC رندر کرد.',
+      normalized: 'نمای نرمال‌سازی‌شده برای مقایسهٔ روند میان ناحیه‌ها مناسب است و سیگنال رشد را از اختلاف واحد پول جدا می‌کند.'
+    };
+
+    const state = {
+      range: localStorage.getItem('dense-dashboard-range') || '8w',
+      mrr: localStorage.getItem('dense-dashboard-mrr') || 'mixed'
+    };
+
+    function setActive(buttons, value, attr) {
+      buttons.forEach((button) => {
+        const active = button.dataset[attr] === value;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    function renderState() {
+      setActive(rangeButtons, state.range, 'range');
+      setActive(mrrButtons, state.mrr, 'mrr');
+      mrrNote.textContent = mrrNotes[state.mrr];
+    }
+
+    rangeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        state.range = button.dataset.range;
+        localStorage.setItem('dense-dashboard-range', state.range);
+        
+    // شبیه‌سازی رویدادهای زنده
+    const eventFeedList = document.getElementById('event-feed-list');
+    const eventTypes = ['critical', 'success', 'warning', 'info'];
+    const eventOrigins = ['api-gateway', 'billing-worker', 'auth-service', 'rate-limiter', 'webhook-dispatcher'];
+    const eventTitles = [
+      'جهش ناگهانی ترافیک در endpoint تولید متن',
+      'پرداخت موفق فاکتور ماهانه',
+      'ساخت کلید دسترسی جدید',
+      'تلاش برای دسترسی غیرمجاز به مدل',
+      'قطعی ارتباط با ارائه‌دهنده بالادستی'
+    ];
+
+    function createRandomEvent() {
+      const type = eventTypes[Math.floor(Math.random() * eventTypes.length)];
+      const origin = eventOrigins[Math.floor(Math.random() * eventOrigins.length)];
+      const title = eventTitles[Math.floor(Math.random() * eventTitles.length)];
+      
+      const li = document.createElement('li');
+      li.className = `event-item type-${type}`;
+      li.innerHTML = `
+        <div class="event-indicator"></div>
+        <div class="event-content">
+          <div class="event-meta">
+            <span class="mono event-time">الان</span>
+            <span class="event-origin mono">${origin}</span>
+          </div>
+          <div class="event-title">${title}</div>
+          <div class="event-details mono">ID: ${Math.random().toString(36).substr(2, 8).toUpperCase()}</div>
+        </div>
+      `;
+      
+      eventFeedList.prepend(li);
+      
+      // Update times of existing events (simplified)
+      const times = eventFeedList.querySelectorAll('.event-time');
+      for(let i=1; i<times.length; i++) {
+        if(times[i].textContent === 'الان') times[i].textContent = '-1m';
+      }
+
+      if (eventFeedList.children.length > 20) {
+        eventFeedList.removeChild(eventFeedList.lastChild);
+      }
+    }
+
+    // اضافه کردن رویداد هر ۱۵ تا ۴۵ ثانیه
+    function scheduleNextEvent() {
+      const delay = Math.floor(Math.random() * 30000) + 15000;
+      setTimeout(() => {
+        createRandomEvent();
+        scheduleNextEvent();
+      }, delay);
+    }
+    
+    scheduleNextEvent();
+
+    renderState();
+      });
+    });
+
+    mrrButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        state.mrr = button.dataset.mrr;
+        localStorage.setItem('dense-dashboard-mrr', state.mrr);
+        renderState();
+      });
+    });
+
+    function updateTime() {
+      const now = new Intl.DateTimeFormat('fa-IR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(new Date());
+      syncTime.textContent = 'همگام‌سازی ' + now;
+    }
+
+    renderState();
+    updateTime();
+    setInterval(updateTime, 30000);
+  </script>
+</body>
+</html>

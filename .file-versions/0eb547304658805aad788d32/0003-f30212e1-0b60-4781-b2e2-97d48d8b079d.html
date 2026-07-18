@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تینکرا | دسترسی یکپارچه به برترین مدل‌های هوش مصنوعی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0B0C0D',
+            surface: '#111419',
+            card: '#151A21',
+            fg: '#F5F7FA',
+            muted: '#9BA6B2',
+            border: '#252C35',
+            accent: '#25A3E2',
+            success: '#2CCB8C',
+            warning: '#F5B942',
+            danger: '#F06464',
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            en: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: theme('colors.bg');
+      color: theme('colors.fg');
+      font-family: 'Vazirmatn', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    ::selection {
+      background-color: rgba(37,163,226,0.3);
+      color: #42B5EF;
+    }
+    
+    .text-en { font-family: 'Inter', sans-serif; }
+    
+    /* Code syntax highlight emulation */
+    .token.comment { color: #687482; }
+    .token.keyword { color: #25A3E2; }
+    .token.string { color: #2CCB8C; }
+    .token.number { color: #F5B942; }
+    .token.operator { color: #9BA6B2; }
+    
+    /* Custom scrollbar for dark UI */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: theme('colors.bg'); }
+    ::-webkit-scrollbar-thumb { background: theme('colors.border'); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: theme('colors.muted'); }
+
+    .glow-bg {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37,163,226,0.08) 0%, rgba(11,12,13,0) 70%);
+      top: -200px;
+      left: -200px;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="fixed top-0 inset-x-0 h-16 bg-bg/80 backdrop-blur-md border-b border-border z-50">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group">
+          <div class="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center font-bold text-lg shadow-[0_0_15px_rgba(37,163,226,0.3)]">T</div>
+          <span class="font-bold text-lg tracking-tight text-fg group-hover:text-white transition-colors text-en">Tinkera</span>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
+          <a href="#models" class="hover:text-fg transition-colors">مدل‌ها</a>
+          <a href="#pricing" class="hover:text-fg transition-colors">قیمت‌گذاری</a>
+          <a href="#" class="hover:text-fg transition-colors">مستندات API</a>
+          <a href="#" class="hover:text-fg transition-colors">وضعیت سرویس</a>
+        </nav>
+      </div>
+      
+      <div class="flex items-center gap-4 text-sm font-medium">
+        <a href="desktop.html" class="text-muted hover:text-fg transition-colors hidden sm:block">ورود به پنل</a>
+        <a href="desktop.html" class="h-9 px-4 rounded-lg bg-white text-bg flex items-center justify-center hover:bg-gray-200 transition-colors">ایجاد حساب</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6 overflow-hidden">
+      <div class="glow-bg"></div>
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        
+        <!-- Hero Text -->
+        <div class="space-y-8 relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+            </span>
+            یک API برای چندین مدل هوش مصنوعی
+          </div>
+          
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.2] tracking-tight drop-shadow-md">
+            به مدل‌های برتر هوش مصنوعی با یک API متصل شوید
+          </h1>
+          
+          <p class="text-lg text-gray-300 max-w-xl leading-relaxed">
+            دسترسی یکپارچه به بهترین مدل‌های زبانی جهان (GPT, Claude, Gemini) از طریق استاندارد OpenAI. مدیریت متمرکز کلیدها، کنترل دقیق بودجه و پرداخت شفاف ریالی.
+          </p>
+          
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="desktop.html" class="h-11 px-6 rounded-lg bg-accent text-white flex items-center justify-center font-medium hover:bg-[#42B5EF] transition-colors shadow-[0_0_20px_rgba(37,163,226,0.2)]">
+              ساخت API Key
+            </a>
+            <a href="#" class="h-11 px-6 rounded-lg bg-surface border border-border text-fg flex items-center justify-center font-medium hover:bg-card transition-colors">
+              مشاهده مستندات
+            </a>
+          </div>
+          
+          <div class="flex items-center gap-8 pt-8 border-t border-border mt-8 text-sm text-muted">
+            <div class="flex flex-col gap-1">
+              <span class="text-fg font-bold text-xl text-en">99.99%</span>
+              <span>آپتایم سرورها</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-fg font-bold text-xl text-en">+50</span>
+              <span>مدل فعال</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-fg font-bold text-xl text-en">&lt;100ms</span>
+              <span>میانگین تاخیر شبکه</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Visual / Interactive Area -->
+        <div class="relative w-full z-10">
+          <!-- Code Block Mockup -->
+          <div class="rounded-xl overflow-hidden border border-border bg-[#0D0E12] shadow-2xl relative z-20">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-border bg-[#111419]">
+              <div class="flex gap-2">
+                <div class="w-3 h-3 rounded-full bg-border"></div>
+                <div class="w-3 h-3 rounded-full bg-border"></div>
+                <div class="w-3 h-3 rounded-full bg-border"></div>
+              </div>
+              <div class="flex gap-4 text-xs font-mono text-muted" dir="ltr">
+                <button class="text-accent">cURL</button>
+                <button class="hover:text-fg transition-colors">Python</button>
+                <button class="hover:text-fg transition-colors">Node.js</button>
+              </div>
+            </div>
+            <div class="p-5 overflow-x-auto text-sm font-mono leading-loose" dir="ltr">
+<pre><code class="text-fg"><span class="token keyword">curl</span> https://api.tinkera.ir/v1/chat/completions \
+  -H <span class="token string">"Content-Type: application/json"</span> \
+  -H <span class="token string">"Authorization: Bearer tk_live_****************"</span> \
+  -d <span class="token string">'{
+    "model": "claude-3-5-sonnet",
+    "messages": [
+      {"role": "user", "content": "کد پایتون برای مرتب‌سازی سریع بنویس."}
+    ]
+  }'</span></code></pre>
+            </div>
+          </div>
+          
+          <!-- Playground Mini Mockup (Overlapping) -->
+          <div class="absolute -bottom-12 -left-6 md:-left-12 right-12 md:right-24 rounded-xl overflow-hidden border border-border bg-card shadow-[0_20px_40px_rgba(0,0,0,0.4)] p-4 z-30 transform hover:-translate-y-1 transition-transform duration-300">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <span class="text-xs font-medium text-muted">Playground Preview</span>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-surface border border-border text-fg font-mono" dir="ltr">claude-3-5-sonnet</span>
+            </div>
+            <div class="space-y-3">
+              <div class="bg-surface border border-border rounded-lg p-3 text-sm text-fg" dir="rtl">
+                کد پایتون برای مرتب‌سازی سریع بنویس.
+              </div>
+              <div class="bg-bg border border-border rounded-lg p-3 text-sm text-muted" dir="rtl">
+                البته! در اینجا یک پیاده‌سازی ساده از الگوریتم Quick Sort در پایتون آورده شده است...
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-muted font-mono" dir="ltr">
+                <div class="flex gap-4">
+                  <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 412ms</span>
+                  <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> 124 tk</span>
+                </div>
+                <span>~ 14 تومان</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- How it works (3 Steps) -->
+    <section class="py-24 bg-surface border-y border-border">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="text-3xl font-bold text-fg mb-4">شروع به کار در سه قدم ساده</h2>
+          <p class="text-muted">بدون نیاز به کارت اعتباری بین‌المللی یا مدیریت ده‌ها حساب کاربری مختلف، فوراً از قدرتمندترین مدل‌ها استفاده کنید.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <!-- Connecting Line (Desktop) -->
+          <div class="hidden md:block absolute top-6 left-1/6 right-1/6 h-[1px] bg-border z-0 w-2/3 mx-auto"></div>
+          
+          <!-- Step 1 -->
+          <div class="relative z-10 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center text-fg font-bold text-lg mb-6 shadow-sm">۱</div>
+            <h3 class="text-lg font-semibold text-fg mb-2">ساخت حساب و شارژ کیف پول</h3>
+            <p class="text-sm text-muted leading-relaxed">ثبت‌نام کنید و کیف پول خود را به ریال و با درگاه‌های شتابی داخلی شارژ کنید.</p>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="relative z-10 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center text-fg font-bold text-lg mb-6 shadow-sm">۲</div>
+            <h3 class="text-lg font-semibold text-fg mb-2">ایجاد API Key با محدودیت‌های دلخواه</h3>
+            <p class="text-sm text-muted leading-relaxed">یک کلید دسترسی بسازید و برای امنیت بیشتر، سقف هزینه (Budget) و محدودیت ریت‌لیمیت تنظیم کنید.</p>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="relative z-10 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-accent border border-accent flex items-center justify-center text-white font-bold text-lg mb-6 shadow-[0_0_15px_rgba(37,163,226,0.3)]">۳</div>
+            <h3 class="text-lg font-semibold text-fg mb-2">تغییر Base URL و شروع</h3>
+            <p class="text-sm text-muted leading-relaxed">در کدهای فعلی خود فقط Base URL و مقدار Token را تغییر دهید. کاملاً سازگار با SDKهای OpenAI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Models & Unified API -->
+    <section id="models" class="py-24 px-6 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row gap-12 items-center">
+          
+          <!-- Text -->
+          <div class="flex-1 space-y-6">
+            <h2 class="text-3xl font-bold text-fg leading-tight">پشتیبانی کامل از استاندارد OpenAI</h2>
+            <p class="text-lg text-muted leading-relaxed">
+              کدهای شما نیازی به تغییرات بنیادی ندارند. API ما با فرمت استاندارد <code>chat/completions</code> اوپن‌ای‌آی سازگار است. می‌توانید با تغییر نام مدل، مستقیماً به کلاود، جمینای یا لاما متصل شوید.
+            </p>
+            <ul class="space-y-4 pt-4">
+              <li class="flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-success mt-0.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div>
+                  <h4 class="font-medium text-fg">پشتیبانی از Streaming</h4>
+                  <p class="text-sm text-muted mt-1">دریافت سریع و کلمه‌به‌کلمه خروجی برای ساخت اپلیکیشن‌های بلادرنگ.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-success mt-0.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div>
+                  <h4 class="font-medium text-fg">فراخوانی ابزار (Tool Calling / Functions)</h4>
+                  <p class="text-sm text-muted mt-1">اتصال مدل‌ها به دیتابیس یا APIهای داخلی شما با ساختار استاندارد.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-success mt-0.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div>
+                  <h4 class="font-medium text-fg">پشتیبانی از Vision (بینایی ماشین)</h4>
+                  <p class="text-sm text-muted mt-1">ارسال تصاویر به همراه متن برای مدل‌هایی مانند GPT-4o و Claude 3.5.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Models Grid -->
+          <div class="flex-1 w-full relative">
+            <div class="grid grid-cols-2 gap-4">
+              <!-- OpenAI -->
+              <div class="bg-card border border-border p-5 rounded-xl">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center border border-border">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-fg"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.033 6.033 0 0 0 5.4805-3.5615 5.9847 5.9847 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.4562-7.7173ZM9.6644 22.1884a4.4258 4.4258 0 0 1-2.9378-1.0772 4.4172 4.4172 0 0 1-1.3916-3.2393l.0048-.0949 5.8643 3.3934V22.181a4.413 4.413 0 0 1-1.5397.0074ZM2.756 16.3263a4.424 4.424 0 0 1-.9542-3.0305 4.416 4.416 0 0 1 2.3787-2.4593v6.786l-.0488.028-1.3757-1.3242Zm.3308-8.887a4.425 4.425 0 0 1 1.761-2.6133 4.4182 4.4182 0 0 1 3.5614-.8111l2.9301 1.6934-2.9377 1.6963v-3.389l-5.3148 3.4237ZM14.3356 1.8116a4.4258 4.4258 0 0 1 2.9378 1.0772 4.4172 4.4172 0 0 1 1.3916 3.2393l-.0048.0949-5.8643-3.3934V1.819a4.413 4.413 0 0 1 1.5397-.0074Zm6.908 5.8621a4.424 4.424 0 0 1 .9542 3.0305 4.416 4.416 0 0 1-2.3787 2.4593v-6.786l.0488-.028 1.3757 1.3242Zm-.3308 8.887a4.425 4.425 0 0 1-1.761 2.6133 4.4182 4.4182 0 0 1-3.5614.8111l-2.9301-1.6934 2.9377-1.6963v3.389l5.3148-3.4237Zm-8.9128 1.25l-2.9378-1.6963V9.8211l2.9378-1.6963 2.9377 1.6963v6.7933l-2.9377 1.6963Z"/></svg>
+                  </div>
+                  <span class="font-medium text-fg text-en">OpenAI</span>
+                </div>
+                <div class="space-y-2 text-xs text-muted font-mono" dir="ltr">
+                  <div class="flex justify-between items-center"><span class="text-fg">gpt-4o</span> <span class="bg-surface px-1.5 rounded">128k</span></div>
+                  <div class="flex justify-between items-center"><span class="text-fg">gpt-4o-mini</span> <span class="bg-surface px-1.5 rounded">128k</span></div>
+                </div>
+              </div>
+
+              <!-- Anthropic -->
+              <div class="bg-card border border-border p-5 rounded-xl">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center border border-border">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-fg"><path d="M19.167 22H24l-8.5-14.773-1.683 2.923zM5.5 12l-6 10h4.833l3.584-6.002zM12.917 2.628l-8.417 14.54h4.834l6.005-10.372z"/></svg>
+                  </div>
+                  <span class="font-medium text-fg text-en">Anthropic</span>
+                </div>
+                <div class="space-y-2 text-xs text-muted font-mono" dir="ltr">
+                  <div class="flex justify-between items-center"><span class="text-fg">claude-3.5-sonnet</span> <span class="bg-surface px-1.5 rounded">200k</span></div>
+                  <div class="flex justify-between items-center"><span class="text-fg">claude-3-haiku</span> <span class="bg-surface px-1.5 rounded">200k</span></div>
+                </div>
+              </div>
+
+              <!-- Google -->
+              <div class="bg-card border border-border p-5 rounded-xl">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center border border-border">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-fg"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 15.907 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+                  </div>
+                  <span class="font-medium text-fg text-en">Google</span>
+                </div>
+                <div class="space-y-2 text-xs text-muted font-mono" dir="ltr">
+                  <div class="flex justify-between items-center"><span class="text-fg">gemini-1.5-pro</span> <span class="bg-surface px-1.5 rounded">2M</span></div>
+                  <div class="flex justify-between items-center"><span class="text-fg">gemini-1.5-flash</span> <span class="bg-surface px-1.5 rounded">1M</span></div>
+                </div>
+              </div>
+
+              <!-- Open Source -->
+              <div class="bg-card border border-border p-5 rounded-xl relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="flex items-center gap-3 mb-4 relative z-10">
+                  <div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center border border-border">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-fg"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  </div>
+                  <span class="font-medium text-fg text-en">Open Source</span>
+                </div>
+                <div class="space-y-2 text-xs text-muted font-mono relative z-10" dir="ltr">
+                  <div class="flex justify-between items-center"><span class="text-fg">llama-3.1-70b</span> <span class="bg-surface px-1.5 rounded">128k</span></div>
+                  <div class="flex justify-between items-center"><span class="text-fg">mixtral-8x7b</span> <span class="bg-surface px-1.5 rounded">32k</span></div>
+                </div>
+              </div>
+            </div>
+            
+            <a href="#" class="mt-6 inline-flex items-center gap-2 text-accent text-sm font-medium hover:text-[#42B5EF] transition-colors">
+              مشاهده لیست کامل مدل‌ها
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Preview -->
+    <section id="pricing" class="py-24 bg-surface border-t border-border">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="text-3xl font-bold text-fg mb-4">شفافیت کامل در قیمت‌گذاری</h2>
+          <p class="text-muted">هزینه‌ها بر اساس نرخ روز ارز به ریال محاسبه شده و از کیف پول شما کسر می‌شود. فقط برای توکن‌هایی که مصرف می‌کنید هزینه می‌پردازید.</p>
+        </div>
+        
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead>
+              <tr class="border-b border-border text-muted">
+                <th class="py-4 px-4 font-medium">مدل</th>
+                <th class="py-4 px-4 font-medium">ورودی (به ازای 1M توکن)</th>
+                <th class="py-4 px-4 font-medium">خروجی (به ازای 1M توکن)</th>
+                <th class="py-4 px-4 font-medium">Context Window</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border text-fg">
+              <tr class="hover:bg-bg transition-colors">
+                <td class="py-4 px-4 font-mono text-en" dir="ltr">gpt-4o</td>
+                <td class="py-4 px-4">~ ۳۰۰,۰۰۰ تومان</td>
+                <td class="py-4 px-4">~ ۹۰۰,۰۰۰ تومان</td>
+                <td class="py-4 px-4 font-mono text-en">128K</td>
+              </tr>
+              <tr class="hover:bg-bg transition-colors">
+                <td class="py-4 px-4 font-mono text-en" dir="ltr">gpt-4o-mini</td>
+                <td class="py-4 px-4">~ ۹,۰۰۰ تومان</td>
+                <td class="py-4 px-4">~ ۳۶,۰۰۰ تومان</td>
+                <td class="py-4 px-4 font-mono text-en">128K</td>
+              </tr>
+              <tr class="hover:bg-bg transition-colors">
+                <td class="py-4 px-4 font-mono text-en" dir="ltr">claude-3-5-sonnet</td>
+                <td class="py-4 px-4">~ ۱۸۰,۰۰۰ تومان</td>
+                <td class="py-4 px-4">~ ۹۰۰,۰۰۰ تومان</td>
+                <td class="py-4 px-4 font-mono text-en">200K</td>
+              </tr>
+              <tr class="hover:bg-bg transition-colors">
+                <td class="py-4 px-4 font-mono text-en" dir="ltr">gemini-1.5-flash</td>
+                <td class="py-4 px-4">~ ۲۱,۰۰۰ تومان</td>
+                <td class="py-4 px-4">~ ۶۳,۰۰۰ تومان</td>
+                <td class="py-4 px-4 font-mono text-en">1M</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="mt-12 flex justify-center">
+          <a href="#" class="h-11 px-8 rounded-lg bg-card border border-border text-fg flex items-center justify-center font-medium hover:bg-bg transition-colors">
+            مشاهده کامل تعرفه‌ها
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="py-24 px-6 relative overflow-hidden border-t border-border">
+      <div class="absolute inset-0 bg-accent/5"></div>
+      <div class="max-w-3xl mx-auto text-center relative z-10">
+        <h2 class="text-3xl md:text-4xl font-bold text-fg mb-6">ساخت محصولات هوش مصنوعی را از امروز شروع کنید</h2>
+        <p class="text-lg text-muted mb-8">
+          ثبت‌نام کمتر از یک دقیقه زمان می‌برد. به هزاران توسعه‌دهنده بپیوندید و با استفاده از قدرتمندترین مدل‌های زبانی، زیرساخت خود را متحول کنید.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="desktop.html" class="w-full sm:w-auto h-12 px-8 rounded-lg bg-accent text-white flex items-center justify-center font-semibold hover:bg-[#42B5EF] transition-colors shadow-lg">
+            ایجاد حساب کاربری رایگان
+          </a>
+          <a href="desktop.html" class="w-full sm:w-auto h-12 px-8 rounded-lg bg-surface border border-border text-fg flex items-center justify-center font-medium hover:bg-card transition-colors">
+            ورود به پنل داشبورد
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface border-t border-border pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <div class="col-span-2 md:col-span-1">
+          <a href="#" class="flex items-center gap-2 mb-4">
+            <div class="w-6 h-6 rounded bg-accent text-white flex items-center justify-center font-bold text-sm">T</div>
+            <span class="font-bold tracking-tight text-fg text-en">Tinkera</span>
+          </a>
+          <p class="text-sm text-muted">
+            پلتفرم جامع دسترسی به APIهای هوش مصنوعی برای توسعه‌دهندگان ایرانی.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold text-fg mb-4">محصول</h4>
+          <ul class="space-y-3 text-sm text-muted">
+            <li><a href="#" class="hover:text-accent transition-colors">مدل‌ها</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">قیمت‌گذاری</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">Playground</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">وضعیت سرویس</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold text-fg mb-4">توسعه‌دهندگان</h4>
+          <ul class="space-y-3 text-sm text-muted">
+            <li><a href="#" class="hover:text-accent transition-colors">مستندات API</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">گیت‌هاب</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">SDKها</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">راهنمای مهاجرت</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold text-fg mb-4">شرکت</h4>
+          <ul class="space-y-3 text-sm text-muted">
+            <li><a href="#" class="hover:text-accent transition-colors">درباره ما</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">تماس با پشتیبانی</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">قوانین و مقررات</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">حریم خصوصی</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-muted">
+        <p>© ۱۴۰۳ تینکرا. تمامی حقوق محفوظ است.</p>
+        <div class="flex items-center gap-4 mt-4 md:mt-0 font-mono text-en" dir="ltr">
+          <span>System Status: <span class="text-success">All Systems Operational</span></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

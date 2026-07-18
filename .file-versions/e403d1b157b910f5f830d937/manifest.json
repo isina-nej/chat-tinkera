@@ -71,6 +71,34 @@
       "kind": "html",
       "contentPath": "0005-66c1f879-3de9-4315-b41a-49ce9ded61ff.html",
       "promptSource": "message"
+    },
+    {
+      "id": "db0be881-7f8e-4c5c-a49a-fa6f3a3d76c7",
+      "fileName": "ai-api-marketplace-prototype.html",
+      "version": 6,
+      "label": "Version 6",
+      "createdAt": 1784395429643,
+      "source": "ai",
+      "prompt": "Continue from the stopped or incomplete turn. Read the conversation, current project files, and any visible errors, then take the next concrete step. If a primary artifact already exists, update it in place; otherwise create the missing primary artifact and summarize what changed.",
+      "size": 41888,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0006-db0be881-7f8e-4c5c-a49a-fa6f3a3d76c7.html",
+      "promptSource": "message"
+    },
+    {
+      "id": "316fe62f-c7cd-48ce-8abc-455569b95cf4",
+      "fileName": "ai-api-marketplace-prototype.html",
+      "version": 7,
+      "label": "Version 7",
+      "createdAt": 1784396493345,
+      "source": "ai",
+      "prompt": "ایت متن ها هم رنگشون بده و دیپه نمیشن",
+      "size": 41780,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0007-316fe62f-c7cd-48ce-8abc-455569b95cf4.html",
+      "promptSource": "message"
     }
   ]
 }
